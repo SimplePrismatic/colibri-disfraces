@@ -13,7 +13,7 @@ const DEFAULT_DATA = {
     heroBadge1: "🌿 Telas respirables",
     heroBadge2: "🧵 Costura reforzada",
     heroBadge3: "📦 Compra por unidades",
-    heroArtCaption: "Simulador de pedidos por unidad activo — Prueba agregar tus disfraces favoritos al carrito.",
+    heroArtCaption: "Pedidos por unidad disponibles — Elige tu talla y agrega tus disfraces favoritos al carrito.",
     catalogTitle: "Catálogo por Categorías",
     catalogSubtitle: "Selecciona una categoría o busca por nombre, personaje o accesorio.",
     aboutTag: "🌸 Nuestra Historia",
@@ -35,9 +35,14 @@ const DEFAULT_DATA = {
     guideTip2Title: "🪄 Planchado a Vapor",
     guideTip2Desc: "Para quitar arrugas en capas y vestidos de fantasía, utiliza vapor suave a 15 cm de distancia sin apoyar la plancha directamente.",
     guideTip3Title: "📦 Pedidos por Unidades",
-    guideTip3Desc: "Puedes combinar distintas tallas y modelos en un mismo carrito de prueba para simular cotizaciones grupales o individuales.",
-    footerMain: "Colibrí Disfraces — Tienda demo con sistema de compra por unidades y gestor visual.",
-    footerSub: "Colores pastel adaptables • Modo Claro & Oscuro"
+    guideTip3Desc: "Puedes combinar distintas tallas y modelos en un mismo carrito para cotizaciones grupales o individuales.",
+    footerDesc: "Confección artesanal de disfraces y vestuarios temáticos en tonos suaves, pensados para brindar comodidad y magia en cada celebración.",
+    footerContactTitle: "Contacto y Atención",
+    footerPhone: "📞 WhatsApp / Teléfono: +56 9 1234 5678",
+    footerEmail: "✉️ Correo: contacto@colibridisfraces.cl",
+    footerHours: "🕒 Horario: Lunes a Sábado, 10:00 – 19:00 hrs",
+    footerLocation: "📍 Envíos a todo el país y retiro en taller",
+    footerCopy: "© 2026 Colibrí Disfraces. Todos los derechos reservados."
   },
   products: [
     {
