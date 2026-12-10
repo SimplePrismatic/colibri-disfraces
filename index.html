@@ -1,2062 +1,375 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colibrí Disfraces | Magia y Fantasía a tu Medida</title>
-    <!-- Carga de Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Google Fonts: Quicksand para títulos suaves y Plus Jakarta Sans para lectura limpia -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Configuración personalizada de colores suaves (Tema Claro y Tema Oscuro Suave) -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Quicksand"', 'sans-serif'],
-                    },
-                    colors: {
-                        pastel: {
-                            cream: '#FDFBF7',
-                            lavender: '#F3EFFF',
-                            lavenderDark: '#D8CEFF',
-                            mint: '#EAF7F1',
-                            mintDark: '#BCE3D1',
-                            peach: '#FFF0E8',
-                            peachDark: '#FFD5BE',
-                            sage: '#5E8B7E',
-                            coral: '#E07A5F',
-                            ink: '#373543',
-                            muted: '#6E6B7B'
-                        },
-                        night: {
-                            base: '#181622',
-                            surface: '#221F30',
-                            elevated: '#2B273B',
-                            border: '#38334D',
-                            ink: '#F3EFFA',
-                            muted: '#C7BFD6',
-                            lavender: '#B8A9FF',
-                            mint: '#88C9B3',
-                            peach: '#F29F85'
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -10px rgba(94, 139, 126, 0.12)',
-                        'card': '0 8px 24px -6px rgba(55, 53, 67, 0.06)',
-                        'night': '0 12px 32px -8px rgba(10, 8, 18, 0.45)'
-                    }
-                }
-            }
-        }
-    </script>
-    <script>
-        // Aplicar preferencia de tema oscuro antes del renderizado para evitar parpadeos
-        (function() {
-            const savedTheme = localStorage.getItem('colibri_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colibrí Disfraces | Tienda de Fantasía y Vestuario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-pastel-cream dark:bg-night-base text-pastel-ink dark:text-night-ink antialiased transition-colors duration-300 selection:bg-pastel-lavenderDark dark:selection:bg-night-lavender/30 selection:text-pastel-ink dark:selection:text-night-ink">
+<body>
 
-    <!-- ==================== BARRA SUPERIOR DEL GESTOR DE EDICIÓN (VISIBLE EN MODO EDICIÓN) ==================== -->
-    <div id="edit-mode-banner" class="hidden sticky top-0 z-50 bg-gradient-to-r from-pastel-sage via-[#4E7A6E] to-pastel-coral dark:from-night-elevated dark:via-[#362F4D] dark:to-[#453246] text-white border-b border-white/20 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/20 text-white">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                    </svg>
-                </span>
-                <div>
-                    <span class="font-display font-bold text-sm block leading-tight">Modo Edición Visual Activo</span>
-                    <span class="text-[11px] text-white/85">Edita textos, fotos y precios directamente o gestiona tu archivo para GitHub.</span>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <button id="open-new-product-btn" type="button"
-                    class="px-3 py-1.5 rounded-xl bg-white text-pastel-ink hover:bg-pastel-mint font-semibold text-xs transition-all flex items-center gap-1.5 shadow-2xs">
-                    <span>+ Nuevo Disfraz</span>
-                </button>
-                <button id="open-cms-tools-btn" type="button"
-                    class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-semibold text-xs border border-white/30 transition-all flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                    <span>Exportar / Guardar HTML</span>
-                </button>
-                <button id="exit-edit-mode-btn" type="button"
-                    class="px-3 py-1.5 rounded-xl bg-pastel-ink/80 hover:bg-pastel-ink text-white font-semibold text-xs transition-all">
-                    Salir de Edición
-                </button>
-            </div>
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" data-nav="inicio">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="var(--accent-lavender-soft)"/>
+          <path d="M18 35C22 25 32 21 42 23C39 30 34 36 25 39L18 35Z" fill="#8B72BE"/>
+          <path d="M27 25C24 16 14 13 10 17C14 23 20 26 27 25Z" fill="#5BB5A2"/>
+          <path d="M30 27C28 20 20 18 16 21C19 25 24 28 30 27Z" fill="#F29E8E"/>
+          <circle cx="40" cy="24" r="5.5" fill="#735BA6"/>
+          <circle cx="41.5" cy="23" r="1.2" fill="#FFFDFB"/>
+          <path d="M45 23.5L56 21L45.2 25.5Z" fill="#E88B78"/>
+          <path d="M19 36L11 44L23 39Z" fill="#4B9E8C"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Colibrí Disfraces</span>
+          <span class="brand-sub">Atelier &amp; Fantasía</span>
         </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button class="nav-tab active" data-tab="tienda">Tienda</button>
+        <button class="nav-tab" data-tab="nosotros">Sobre Nosotros</button>
+        <button class="nav-tab" data-tab="guia">Guía de Tallas y Cuidados</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button id="editModeBtn" class="btn-edit-toggle" title="Activar gestor de edición visual">
+          <span>✏️</span>
+          <span id="editBtnLabel">Editar Página</span>
+        </button>
+
+        <button id="openCartBtn" class="cart-btn" aria-label="Abrir carrito de compras">
+          <span>🛍️ Carrito</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- ==================== 1. BARRA DE NAVEGACIÓN SUPERIOR ==================== -->
-    <header class="sticky top-0 z-40 bg-pastel-cream/90 dark:bg-night-base/90 backdrop-blur-md border-b border-pastel-lavenderDark/40 dark:border-night-border transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20 gap-3">
-                
-                <!-- Logo Estilizado con Icono SVG de Colibrí -->
-                <button type="button" data-tab-target="tienda" class="tab-nav-trigger flex items-center gap-3 group focus:outline-none text-left">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pastel-mint via-pastel-lavender to-pastel-peach dark:from-night-elevated dark:via-night-surface dark:to-night-elevated p-2 shadow-sm border border-white dark:border-night-border flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                        <!-- SVG Colibrí limpio y estilizado -->
-                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M27 28C19 18 10 14 6 16C11 22 18 27 25 31" fill="#BCE3D1"/>
-                            <path d="M44 21C41 18 36 18 33 21C29 25 26 32 22 41C20 45 16 51 13 55C18 52 24 47 28 43C34 37 40 31 44 26C46 24 46 22 44 21Z" fill="#5E8B7E"/>
-                            <path d="M35 24C32 28 29 33 26 39C31 36 37 31 41 26C39 24 37 23 35 24Z" fill="#FFD5BE"/>
-                            <path d="M31 27C22 13 11 6 5 7C9 16 17 25 27 31" fill="#E07A5F" fill-opacity="0.9"/>
-                            <path d="M44 22L59 18L45 25Z" class="fill-pastel-ink dark:fill-night-ink"/>
-                            <circle cx="40.5" cy="21.5" r="1.4" fill="#FDFBF7"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-pastel-ink dark:text-night-ink block leading-none">
-                            Colibrí <span class="text-pastel-sage dark:text-night-mint">Disfraces</span>
-                        </span>
-                        <span class="text-[11px] font-medium text-pastel-muted dark:text-night-muted tracking-wider uppercase">Taller de Fantasía</span>
-                    </div>
-                </button>
+  <!-- Barra flotante del Gestor de Edición -->
+  <div id="editorToolbar" class="editor-toolbar hidden">
+    <div class="container editor-toolbar-inner">
+      <div class="editor-status">
+        <span class="pulse-dot"></span>
+        <strong>Modo Edición Activo:</strong> Haz clic en los textos o tarjetas para modificar.
+      </div>
+      <div class="editor-controls">
+        <button id="addProductBtn" class="btn btn-mint btn-sm">+ Nuevo Disfraz</button>
+        <button id="exportHtmlBtn" class="btn btn-primary btn-sm">💾 Exportar / Guardar Cambios</button>
+        <button id="resetDataBtn" class="btn btn-ghost btn-sm">↺ Restaurar Original</button>
+      </div>
+    </div>
+  </div>
 
-                <!-- Pestañas de Navegación Principales (Desktop) -->
-                <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1.5 bg-white/70 dark:bg-night-surface p-1.5 rounded-2xl border border-pastel-lavenderDark/40 dark:border-night-border">
-                    <button type="button" data-tab-target="tienda"
-                        class="tab-btn active-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all">
-                        Catálogo
-                    </button>
-                    <button type="button" data-tab-target="nosotros"
-                        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
-                        Sobre Nosotros
-                    </button>
-                    <button type="button" data-tab-target="guia"
-                        class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">
-                        Guía de Tallas y Cuidados
-                    </button>
-                </nav>
-
-                <!-- Controles Derechos: Modo Edición, Modo Oscuro, Carrito y Menú Móvil -->
-                <div class="flex items-center gap-2 sm:gap-2.5">
-                    <!-- Botón Modo Edición Visual -->
-                    <button id="toggle-edit-mode-btn" type="button" title="Activar o desactivar el gestor visual de la página"
-                        class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl bg-white dark:bg-night-surface hover:bg-pastel-peach dark:hover:bg-night-elevated text-pastel-ink dark:text-night-ink border border-pastel-lavenderDark/50 dark:border-night-border text-xs sm:text-sm font-semibold transition-all shadow-2xs active:scale-95">
-                        <svg class="w-4 h-4 text-pastel-coral dark:text-night-peach" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                        <span class="hidden lg:inline">Editar Página</span>
-                    </button>
-
-                    <!-- Botón Interruptor Modo Oscuro Suave -->
-                    <button id="theme-toggle-btn" type="button" aria-label="Cambiar entre modo claro y modo oscuro suave" title="Cambiar tema visual"
-                        class="p-2.5 rounded-2xl bg-white dark:bg-night-surface hover:bg-pastel-lavender dark:hover:bg-night-elevated text-pastel-ink dark:text-night-lavender border border-pastel-lavenderDark/50 dark:border-night-border transition-all shadow-2xs active:scale-95">
-                        <!-- Icono Sol (visible en modo oscuro) -->
-                        <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block text-night-peach" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <!-- Icono Luna (visible en modo claro) -->
-                        <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden text-pastel-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                    </button>
-
-                    <!-- Botón Carrito de Compras -->
-                    <button id="open-cart-btn" type="button" aria-label="Abrir carrito de compras"
-                        class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-pastel-lavender dark:bg-night-elevated hover:bg-pastel-lavenderDark/60 dark:hover:bg-night-border text-pastel-ink dark:text-night-ink font-semibold text-sm transition-all shadow-sm border border-pastel-lavenderDark/50 dark:border-night-border active:scale-95">
-                        <svg class="w-5 h-5 text-pastel-sage dark:text-night-mint" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                        </svg>
-                        <span class="hidden sm:inline">Carrito</span>
-                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 text-xs font-bold rounded-full bg-pastel-coral dark:bg-night-peach text-white dark:text-night-base transition-transform duration-200">
-                            0
-                        </span>
-                    </button>
-
-                    <!-- Botón hamburguesa móvil -->
-                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
-                        class="md:hidden p-2.5 rounded-2xl bg-white dark:bg-night-surface border border-pastel-lavenderDark/40 dark:border-night-border text-pastel-ink dark:text-night-ink hover:bg-pastel-mint dark:hover:bg-night-elevated transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Menú Desplegable Móvil (Tabs) -->
-            <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-pastel-lavenderDark/30 dark:border-night-border space-y-1.5">
-                <button type="button" data-tab-target="tienda" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-ink dark:text-night-ink hover:bg-pastel-lavender dark:hover:bg-night-elevated">
-                    Catálogo de Disfraces
-                </button>
-                <button type="button" data-tab-target="nosotros" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-ink dark:text-night-ink hover:bg-pastel-mint dark:hover:bg-night-elevated">
-                    Sobre Nosotros
-                </button>
-                <button type="button" data-tab-target="guia" class="mobile-tab-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-pastel-ink dark:text-night-ink hover:bg-pastel-peach dark:hover:bg-night-elevated">
-                    Guía de Tallas y Cuidados
-                </button>
-            </div>
+  <!-- PESTAÑA 1: TIENDA (PRINCIPAL + CATEGORÍAS) -->
+  <main id="tab-tienda" class="tab-panel active">
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-tag">✨ Colección Artesanal &amp; Temática</span>
+          <h1 id="heroTitle" class="editable-text" data-field="heroTitle">Viste tu imaginación con colores suaves y detalles únicos</h1>
+          <p id="heroSubtitle" class="editable-text" data-field="heroSubtitle">Explora disfraces confeccionados con telas cómodas, acabados delicados y tallas pensadas para celebrar cada ocasión especial.</p>
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+            <button class="btn btn-soft" data-jump-tab="guia">Ver Guía de Tallas</button>
+          </div>
         </div>
-    </header>
-
-    <!-- ========================================================================================
-         PESTAÑA 1: CATÁLOGO Y SECCIÓN PRINCIPAL (HERO + CATEGORÍAS + PRODUCTOS)
-         ======================================================================================== -->
-    <main id="tab-view-tienda" class="tab-view">
-        <!-- SECCIÓN PRINCIPAL (HERO) -->
-        <section id="inicio" class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
-            <!-- Formas decorativas orgánicas de fondo -->
-            <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-pastel-lavender/70 dark:bg-night-lavender/10 blur-3xl -z-10"></div>
-            <div class="absolute top-16 right-0 w-96 h-96 rounded-full bg-pastel-mint/70 dark:bg-night-mint/10 blur-3xl -z-10"></div>
-            <div class="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-pastel-peach/70 dark:bg-night-peach/10 blur-3xl -z-10"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="relative bg-white/80 dark:bg-night-surface/90 backdrop-blur-sm border border-white dark:border-night-border rounded-[2rem] p-6 sm:p-10 lg:p-14 shadow-soft dark:shadow-night grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-colors">
-                    
-                    <!-- Botón flotante para editar el Banner Hero en Modo Edición -->
-                    <button id="edit-hero-btn" type="button"
-                        class="edit-only hidden absolute top-4 right-4 z-10 px-3.5 py-2 rounded-xl bg-pastel-coral dark:bg-night-peach text-white dark:text-night-base font-bold text-xs shadow-md hover:scale-105 transition-transform items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                        </svg>
-                        <span>Editar Portada</span>
-                    </button>
-
-                    <!-- Texto Principal (Dinámico y editable) -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-mint dark:bg-night-elevated text-pastel-sage dark:text-night-mint text-xs sm:text-sm font-semibold border border-pastel-mintDark/50 dark:border-night-border">
-                            <span class="w-2 h-2 rounded-full bg-pastel-coral dark:bg-night-peach animate-pulse"></span>
-                            <span id="hero-badge-text">Nueva Colección Primavera - Verano</span>
-                        </div>
-                        
-                        <h1 id="hero-title-text" class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.2rem] text-pastel-ink dark:text-night-ink leading-[1.15]">
-                            Viste tus sueños con la ligereza de un colibrí
-                        </h1>
-                        
-                        <p id="hero-subtitle-text" class="text-base sm:text-lg text-pastel-muted dark:text-night-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                            En Colibrí Disfraces diseñamos atuendos cómodos, suaves y llenos de encanto para fiestas temáticas, obras escolares y celebraciones inolvidables. Selecciona tus unidades y prueba nuestro simulador de compra al instante.
-                        </p>
-                        
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                            <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-pastel-sage dark:bg-night-mint hover:bg-[#4e776b] dark:hover:bg-[#75b8a1] text-white dark:text-night-base font-semibold text-base shadow-md hover:shadow-lg transition-all active:scale-95">
-                                <span>Explorar Disfraces</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </a>
-                            <button type="button" data-tab-target="nosotros" class="tab-nav-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-pastel-peach dark:bg-night-elevated hover:bg-pastel-peachDark/60 dark:hover:bg-night-border text-pastel-ink dark:text-night-ink font-semibold text-base border border-pastel-peachDark/50 dark:border-night-border transition-all">
-                                Conoce Nuestro Taller
-                            </button>
-                        </div>
-
-                        <!-- Pequeños indicadores de confianza -->
-                        <div class="pt-4 grid grid-cols-3 gap-4 border-t border-pastel-lavenderDark/30 dark:border-night-border text-center lg:text-left">
-                            <div>
-                                <p class="font-display font-bold text-lg sm:text-xl text-pastel-ink dark:text-night-ink">+120 Diseños</p>
-                                <p class="text-xs text-pastel-muted dark:text-night-muted">Telas suaves e hipoalergénicas</p>
-                            </div>
-                            <div>
-                                <p class="font-display font-bold text-lg sm:text-xl text-pastel-ink dark:text-night-ink">Por Unidad</p>
-                                <p class="text-xs text-pastel-muted dark:text-night-muted">Compra individual o grupal</p>
-                            </div>
-                            <div>
-                                <p class="font-display font-bold text-lg sm:text-xl text-pastel-ink dark:text-night-ink">Envío Rápido</p>
-                                <p class="text-xs text-pastel-muted dark:text-night-muted">A todo Chile en 24-48 hrs</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Ilustración Decorativa Hero (SVG Artístico Pastel) -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative w-full max-w-sm aspect-square rounded-[2rem] bg-gradient-to-br from-pastel-lavender via-pastel-peach to-pastel-mint dark:from-night-elevated dark:via-night-surface dark:to-night-elevated p-6 flex flex-col items-center justify-center border-2 border-white dark:border-night-border shadow-card">
-                            <svg viewBox="0 0 260 260" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="130" cy="130" r="95" class="fill-pastel-cream/85 dark:fill-night-base/85"/>
-                                <path d="M62 65L65 73L73 76L65 79L62 87L59 79L51 76L59 73L62 65Z" fill="#E07A5F"/>
-                                <path d="M198 58L200 64L206 66L200 68L198 74L196 68L190 66L196 64L198 58Z" fill="#5E8B7E"/>
-                                <circle cx="195" cy="185" r="6" fill="#D8CEFF"/>
-                                <circle cx="65" cy="180" r="8" fill="#FFD5BE"/>
-                                
-                                <!-- Máscara teatral / antifaz de fantasía -->
-                                <path d="M72 128C72 108 96 102 118 112C125 115 135 115 142 112C164 102 188 108 188 128C188 148 168 158 148 150C138 146 122 146 112 150C92 158 72 148 72 128Z" fill="#D8CEFF" stroke="#5E8B7E" stroke-width="3"/>
-                                <path d="M84 114C94 102 110 102 118 110" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
-                                <path d="M176 114C166 102 150 102 142 110" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
-                                <ellipse cx="103" cy="129" rx="13" ry="8" fill="#FDFBF7" stroke="#373543" stroke-width="2.5"/>
-                                <ellipse cx="157" cy="129" rx="13" ry="8" fill="#FDFBF7" stroke="#373543" stroke-width="2.5"/>
-                                <path d="M178 112C192 92 212 82 222 86C215 100 198 112 182 118" fill="#BCE3D1" stroke="#5E8B7E" stroke-width="2.5"/>
-                                
-                                <!-- Colibrí posado arriba -->
-                                <g transform="translate(95, 42) scale(1.1)">
-                                    <path d="M27 28C19 18 10 14 6 16C11 22 18 27 25 31" fill="#BCE3D1"/>
-                                    <path d="M44 21C41 18 36 18 33 21C29 25 26 32 22 41C20 45 16 51 13 55C18 52 24 47 28 43C34 37 40 31 44 26C46 24 46 22 44 21Z" fill="#5E8B7E"/>
-                                    <path d="M31 27C22 13 11 6 5 7C9 16 17 25 27 31" fill="#E07A5F"/>
-                                    <path d="M44 22L59 18L45 25Z" fill="#373543"/>
-                                    <circle cx="40.5" cy="21.5" r="1.4" fill="#FDFBF7"/>
-                                </g>
-
-                                <rect x="65" y="176" width="130" height="32" rx="16" fill="#FFF0E8" stroke="#FFD5BE" stroke-width="2"/>
-                                <text x="130" y="196" text-anchor="middle" fill="#373543" font-family="Quicksand, sans-serif" font-weight="700" font-size="12">¡Listos para celebrar!</text>
-                            </svg>
-                        </div>
-                    </div>
-
-                </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-badges">
+              <span class="mini-badge mint">🌿 Telas respirables</span>
+              <span class="mini-badge peach">🧵 Costura reforzada</span>
+              <span class="mini-badge lavender">📦 Compra por unidades</span>
             </div>
-        </section>
-
-        <!-- SECCIÓN DE CATEGORÍAS -->
-        <section id="categorias" class="py-8 sm:py-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="text-xs font-bold uppercase tracking-widest text-pastel-sage dark:text-night-mint">Explora por temática</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-ink dark:text-night-ink mt-1">Nuestras Categorías</h2>
-                    <p class="text-sm sm:text-base text-pastel-muted dark:text-night-muted mt-2">
-                        Selecciona una categoría para filtrar los disfraces disponibles al instante.
-                    </p>
-                </div>
-
-                <!-- Contenedor de tarjetas/filtros interactivos de categorías -->
-                <div id="category-filters" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-                    <!-- Renderizado dinámico -->
-                </div>
+            <div class="hero-art-box">
+              <div class="floating-emoji">🦋</div>
+              <div class="floating-emoji delay-1">👑</div>
+              <div class="floating-emoji delay-2">🦊</div>
+              <p class="hero-art-caption">Simulador de pedidos por unidad activo — Prueba agregar tus disfraces favoritos al carrito.</p>
             </div>
-        </section>
-
-        <!-- CATÁLOGO DE PRODUCTOS -->
-        <section id="catalogo" class="py-8 sm:py-14">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Encabezado de Catálogo + Buscador rápido -->
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-pastel-lavenderDark/40 dark:border-night-border">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-pastel-ink dark:text-night-ink">Catálogo de Disfraces</h2>
-                            <span id="active-category-pill" class="px-3 py-1 rounded-full text-xs font-semibold bg-pastel-lavender dark:bg-night-elevated text-pastel-ink dark:text-night-lavender">
-                                Todos
-                            </span>
-                        </div>
-                        <p id="catalog-count" class="text-sm text-pastel-muted dark:text-night-muted mt-1">Mostrando 8 disfraces disponibles por unidad</p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        <!-- Botón rápido agregar producto en modo edición -->
-                        <button type="button" id="catalog-add-product-btn"
-                            class="edit-only hidden px-4 py-2.5 rounded-2xl bg-pastel-coral dark:bg-night-peach text-white dark:text-night-base font-bold text-xs sm:text-sm shadow-sm hover:opacity-90 transition-all items-center justify-center gap-1.5">
-                            <span>+ Agregar Disfraz</span>
-                        </button>
-
-                        <!-- Buscador por nombre -->
-                        <div class="relative w-full md:w-72">
-                            <input type="text" id="search-input" placeholder="Buscar disfraz (ej. Hada, León...)" 
-                                class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-night-surface border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink placeholder:text-pastel-muted/70 dark:placeholder:text-night-muted/60 focus:outline-none focus:ring-2 focus:ring-pastel-sage/50 dark:focus:ring-night-mint/50 transition-all">
-                            <svg class="w-4 h-4 text-pastel-muted dark:text-night-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cuadrícula de Productos -->
-                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    <!-- Tarjetas generadas dinámicamente por JavaScript -->
-                </div>
-
-                <!-- Estado vacío si la búsqueda no arroja resultados -->
-                <div id="empty-catalog-state" class="hidden text-center py-16 bg-white/60 dark:bg-night-surface/60 rounded-3xl border border-dashed border-pastel-lavenderDark dark:border-night-border">
-                    <p class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink">No encontramos disfraces con ese filtro</p>
-                    <p class="text-sm text-pastel-muted dark:text-night-muted mt-1 mb-4">Prueba seleccionando otra categoría o limpiando tu búsqueda.</p>
-                    <button id="reset-filters-btn" type="button" class="px-5 py-2.5 rounded-xl bg-pastel-mint dark:bg-night-elevated text-pastel-sage dark:text-night-mint font-semibold text-sm hover:bg-pastel-mintDark/50 transition-colors">
-                        Ver todos los disfraces
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ========================================================================================
-         PESTAÑA 2: SOBRE NOSOTROS (HISTORIA, MISIÓN, VALORES Y EDICIÓN DIRECTA)
-         ======================================================================================== -->
-    <section id="tab-view-nosotros" class="tab-view hidden py-10 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            
-            <!-- Tarjeta Principal Sobre Nosotros -->
-            <div class="relative bg-white/85 dark:bg-night-surface rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-white dark:border-night-border shadow-soft dark:shadow-night">
-                
-                <!-- Botón Editar Sobre Nosotros (visible en Modo Edición) -->
-                <button id="edit-about-btn" type="button"
-                    class="edit-only hidden absolute top-5 right-5 px-4 py-2 rounded-xl bg-pastel-coral dark:bg-night-peach text-white dark:text-night-base font-bold text-xs shadow-md hover:scale-105 transition-transform items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                    </svg>
-                    <span>Editar "Sobre Nosotros"</span>
-                </button>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-lavender dark:bg-night-elevated text-pastel-ink dark:text-night-lavender text-xs font-bold uppercase tracking-wider">
-                            Nuestra Esencia
-                        </span>
-                        <h1 id="about-title-text" class="font-display font-bold text-3xl sm:text-4xl text-pastel-ink dark:text-night-ink leading-tight">
-                            Creamos disfraces ligeros, suaves y llenos de imaginación
-                        </h1>
-                        <div id="about-story-text" class="space-y-4 text-sm sm:text-base text-pastel-muted dark:text-night-muted leading-relaxed whitespace-pre-line">
-                            Colibrí Disfraces nació en un pequeño taller familiar con una idea sencilla: que disfrazarse sea tan cómodo como jugar con tu ropa favorita. Nos alejamos de las telas ásperas o rígidas para confeccionar prendas respirables, con costuras delicadas y colores armoniosos.
-
-                            Cada pieza es pensada tanto para celebraciones escolares y cumpleaños como para sesiones fotográficas y obras teatrales, ofreciendo venta flexible por unidades sin mínimos exigidos.
-                        </div>
-                    </div>
-
-                    <!-- Ilustración Taller Artesanal -->
-                    <div class="lg:col-span-5">
-                        <div class="rounded-[1.75rem] bg-gradient-to-br from-pastel-mint via-pastel-cream to-pastel-lavender dark:from-night-elevated dark:via-night-base dark:to-night-elevated p-6 border border-white dark:border-night-border text-center space-y-4">
-                            <div class="w-20 h-20 mx-auto rounded-2xl bg-white dark:bg-night-surface shadow-sm flex items-center justify-center">
-                                <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
-                                    <path d="M27 28C19 18 10 14 6 16C11 22 18 27 25 31" fill="#BCE3D1"/>
-                                    <path d="M44 21C41 18 36 18 33 21C29 25 26 32 22 41C20 45 16 51 13 55C18 52 24 47 28 43C34 37 40 31 44 26C46 24 46 22 44 21Z" fill="#5E8B7E"/>
-                                    <path d="M31 27C22 13 11 6 5 7C9 16 17 25 27 31" fill="#E07A5F"/>
-                                    <path d="M44 22L59 18L45 25Z" class="fill-pastel-ink dark:fill-night-ink"/>
-                                    <circle cx="40.5" cy="21.5" r="1.4" fill="#FDFBF7"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink">Taller Colibrí</h3>
-                            <p id="about-mission-text" class="text-xs sm:text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                                "Nuestra misión es acompañar cada etapa creativa con vestuarios seguros, duraderos y accesibles por unidad."
-                            </p>
-                            <div class="pt-3 border-t border-pastel-lavenderDark/40 dark:border-night-border text-xs text-pastel-sage dark:text-night-mint font-semibold">
-                                Confección local • Atención personalizada
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pilares y Datos de Contacto -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white/80 dark:bg-night-surface rounded-3xl p-6 border border-pastel-lavenderDark/40 dark:border-night-border shadow-card space-y-2.5">
-                    <div class="w-11 h-11 rounded-2xl bg-pastel-mint dark:bg-night-elevated text-pastel-sage dark:text-night-mint flex items-center justify-center font-bold text-lg">
-                        🌿
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Telas Amigables</h3>
-                    <p class="text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        Seleccionamos algodones suaves, tul delicado y felpas respirables ideales para pieles sensibles.
-                    </p>
-                </div>
-
-                <div class="bg-white/80 dark:bg-night-surface rounded-3xl p-6 border border-pastel-lavenderDark/40 dark:border-night-border shadow-card space-y-2.5">
-                    <div class="w-11 h-11 rounded-2xl bg-pastel-lavender dark:bg-night-elevated text-pastel-ink dark:text-night-lavender flex items-center justify-center font-bold text-lg">
-                        ✨
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Compra por Unidad</h3>
-                    <p class="text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        Lleva exactamente las unidades y tallas que necesites, ya sea un solo traje o un pedido para todo un curso.
-                    </p>
-                </div>
-
-                <div class="bg-white/80 dark:bg-night-surface rounded-3xl p-6 border border-pastel-lavenderDark/40 dark:border-night-border shadow-card space-y-2.5">
-                    <div class="w-11 h-11 rounded-2xl bg-pastel-peach dark:bg-night-elevated text-pastel-coral dark:text-night-peach flex items-center justify-center font-bold text-lg">
-                        📍
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Ubicación y Horario</h3>
-                    <p id="about-contact-text" class="text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        Calle Los Colibríes 428, Local 4, Temuco • Lunes a Viernes de 10:00 a 19:30 hrs.
-                    </p>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ========================================================================================
-         PESTAÑA 3: GUÍA DE TALLAS, CUIDADOS Y ENVÍOS (TAB ÚTIL COMPLEMENTARIA)
-         ======================================================================================== -->
-    <section id="tab-view-guia" class="tab-view hidden py-10 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            
-            <div class="text-center max-w-2xl mx-auto">
-                <span class="text-xs font-bold uppercase tracking-widest text-pastel-sage dark:text-night-mint">Ayuda para tu compra</span>
-                <h1 class="font-display font-bold text-3xl sm:text-4xl text-pastel-ink dark:text-night-ink mt-1">Guía de Tallas y Cuidados</h1>
-                <p class="text-sm sm:text-base text-pastel-muted dark:text-night-muted mt-2">
-                    Consulta las medidas referenciales antes de elegir tus unidades y descubre cómo conservar tus disfraces impecables.
-                </p>
-            </div>
-
-            <!-- Tabla de Medidas -->
-            <div class="bg-white/85 dark:bg-night-surface rounded-[2rem] p-6 sm:p-8 border border-white dark:border-night-border shadow-soft dark:shadow-night overflow-hidden">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                    <h2 class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink">Tabla de Medidas Referenciales (cm)</h2>
-                    <span class="text-xs px-3 py-1 rounded-full bg-pastel-mint dark:bg-night-elevated text-pastel-sage dark:text-night-mint font-semibold w-fit">
-                        Corte cómodo y flexible
-                    </span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="border-b border-pastel-lavenderDark/50 dark:border-night-border text-xs uppercase tracking-wider text-pastel-muted dark:text-night-muted">
-                                <th class="py-3.5 px-4 font-bold">Talla</th>
-                                <th class="py-3.5 px-4 font-bold">Estatura / Referencia</th>
-                                <th class="py-3.5 px-4 font-bold">Contorno Pecho</th>
-                                <th class="py-3.5 px-4 font-bold">Contorno Cintura</th>
-                                <th class="py-3.5 px-4 font-bold">Largo Total</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-pastel-lavenderDark/30 dark:divide-night-border/60 text-pastel-ink dark:text-night-ink">
-                            <tr class="hover:bg-pastel-cream/80 dark:hover:bg-night-elevated/50 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-pastel-sage dark:text-night-mint">Infantil</td>
-                                <td class="py-3.5 px-4">105 – 125 cm (4 a 7 años)</td>
-                                <td class="py-3.5 px-4">60 – 66 cm</td>
-                                <td class="py-3.5 px-4">56 – 60 cm</td>
-                                <td class="py-3.5 px-4">85 – 98 cm</td>
-                            </tr>
-                            <tr class="hover:bg-pastel-cream/80 dark:hover:bg-night-elevated/50 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-pastel-sage dark:text-night-mint">Talla S</td>
-                                <td class="py-3.5 px-4">150 – 162 cm (Juvenil / Adulto S)</td>
-                                <td class="py-3.5 px-4">82 – 88 cm</td>
-                                <td class="py-3.5 px-4">66 – 72 cm</td>
-                                <td class="py-3.5 px-4">125 – 135 cm</td>
-                            </tr>
-                            <tr class="hover:bg-pastel-cream/80 dark:hover:bg-night-elevated/50 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-pastel-sage dark:text-night-mint">Talla M</td>
-                                <td class="py-3.5 px-4">163 – 172 cm (Adulto M)</td>
-                                <td class="py-3.5 px-4">90 – 96 cm</td>
-                                <td class="py-3.5 px-4">74 – 80 cm</td>
-                                <td class="py-3.5 px-4">136 – 142 cm</td>
-                            </tr>
-                            <tr class="hover:bg-pastel-cream/80 dark:hover:bg-night-elevated/50 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-pastel-sage dark:text-night-mint">Talla L</td>
-                                <td class="py-3.5 px-4">173 – 182 cm (Adulto L)</td>
-                                <td class="py-3.5 px-4">98 – 106 cm</td>
-                                <td class="py-3.5 px-4">82 – 90 cm</td>
-                                <td class="py-3.5 px-4">143 – 150 cm</td>
-                            </tr>
-                            <tr class="hover:bg-pastel-cream/80 dark:hover:bg-night-elevated/50 transition-colors">
-                                <td class="py-3.5 px-4 font-bold text-pastel-sage dark:text-night-mint">Única</td>
-                                <td class="py-3.5 px-4">Accesorios, capas y coronas ajustables</td>
-                                <td class="py-3.5 px-4">Ajustable</td>
-                                <td class="py-3.5 px-4">Ajustable</td>
-                                <td class="py-3.5 px-4">Estándar</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Cuidados y Políticas -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white/80 dark:bg-night-surface rounded-3xl p-6 sm:p-8 border border-pastel-lavenderDark/40 dark:border-night-border shadow-card space-y-3">
-                    <h3 class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-xl bg-pastel-lavender dark:bg-night-elevated flex items-center justify-center text-sm">🧺</span>
-                        <span>Cuidado de las Prendas</span>
-                    </h3>
-                    <ul class="space-y-2 text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        <li>• Lavar a mano con agua fría y jabón neutro para proteger bordados y tul.</li>
-                        <li>• Secar a la sombra sobre superficie plana o gancho acolchado.</li>
-                        <li>• No usar secadora ni planchar directamente sobre aplicaciones satinadas.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-white/80 dark:bg-night-surface rounded-3xl p-6 sm:p-8 border border-pastel-lavenderDark/40 dark:border-night-border shadow-card space-y-3">
-                    <h3 class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-xl bg-pastel-peach dark:bg-night-elevated flex items-center justify-center text-sm">🚚</span>
-                        <span>Envíos y Cambios de Talla</span>
-                    </h3>
-                    <ul class="space-y-2 text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        <li>• Despachos dentro de 24 a 48 horas hábiles tras confirmar tu pedido.</li>
-                        <li>• Cambios de talla sin costo dentro de los primeros 10 días con etiqueta intacta.</li>
-                        <li>• Posibilidad de retiro presencial en nuestro taller en Temuco.</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Sección de Categorías y Catálogo -->
+    <section id="catalogo" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Catálogo por Categorías</h2>
+            <p class="muted">Selecciona una categoría o busca por nombre, personaje o accesorio.</p>
+          </div>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Buscar disfraz (ej. Hada, Zorro, Capa)..." aria-label="Buscar disfraz" />
+          </div>
         </div>
+
+        <div id="categoryFilters" class="category-bar" role="tablist" aria-label="Categorías de disfraces">
+          <!-- Se genera dinámicamente -->
+        </div>
+
+        <div id="productsGrid" class="products-grid">
+          <!-- Tarjetas de productos dinámicas -->
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ==================== DRAWER LATERAL DEL CARRITO DE COMPRAS ==================== -->
-    <div id="cart-overlay" class="fixed inset-0 bg-pastel-ink/40 dark:bg-black/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
-    
-    <aside id="cart-drawer" aria-label="Carrito de compras"
-        class="fixed top-0 right-0 h-full w-full max-w-md bg-pastel-cream dark:bg-night-base z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col border-l border-pastel-lavenderDark/50 dark:border-night-border">
-        
-        <div class="px-6 py-5 bg-white dark:bg-night-surface border-b border-pastel-lavenderDark/40 dark:border-night-border flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-pastel-mint dark:bg-night-elevated flex items-center justify-center text-pastel-sage dark:text-night-mint">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink leading-tight">Tu Carrito</h3>
-                    <p id="drawer-units-summary" class="text-xs text-pastel-muted dark:text-night-muted">0 unidades seleccionadas</p>
-                </div>
-            </div>
-            <button id="close-cart-btn" type="button" aria-label="Cerrar carrito"
-                class="p-2 rounded-xl text-pastel-muted dark:text-night-muted hover:text-pastel-ink dark:hover:text-night-ink hover:bg-pastel-lavender dark:hover:bg-night-elevated transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
+  <!-- PESTAÑA 2: SOBRE NOSOTROS -->
+  <main id="tab-nosotros" class="tab-panel">
+    <section class="page-section">
+      <div class="container about-layout">
+        <div class="about-card main-story">
+          <span class="pill-tag">🌸 Nuestra Historia</span>
+          <h2 id="aboutTitle" class="editable-text" data-field="aboutTitle">Sobre Colibrí Disfraces</h2>
+          <p id="aboutLead" class="lead-text editable-text" data-field="aboutLead">Nacimos como un pequeño taller creativo dedicado a diseñar vestuarios llenos de fantasía, comodidad y movimiento ligero, inspirados en la delicadeza del colibrí.</p>
+          <div id="aboutBody" class="about-paragraphs editable-text" data-field="aboutBody">
+            <p>Creemos que un buen disfraz no debe picar, pesar ni limitar el juego. Por eso seleccionamos terciopelos suaves, algodones respirables, tules ligeros y accesorios seguros tanto para niños como para adultos.</p>
+            <p>Cada prenda pasa por una revisión artesanal en nuestro taller antes de llegar a tus manos, cuidando costuras, broches y caídas para que puedas reutilizar tus piezas en fiestas temáticas, obras escolares, sesiones fotográficas o celebraciones familiares.</p>
+          </div>
         </div>
 
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-
-        <div id="cart-footer" class="p-6 bg-white dark:bg-night-surface border-t border-pastel-lavenderDark/40 dark:border-night-border space-y-4">
-            <div class="space-y-1.5 text-sm">
-                <div class="flex justify-between text-pastel-muted dark:text-night-muted">
-                    <span>Subtotal (<span id="cart-total-units">0</span> unid.)</span>
-                    <span id="cart-subtotal">$0</span>
-                </div>
-                <div class="flex justify-between text-pastel-muted dark:text-night-muted">
-                    <span>Envío estándar</span>
-                    <span class="text-pastel-sage dark:text-night-mint font-medium">Gratis (Simulación)</span>
-                </div>
-                <div class="flex justify-between text-base font-bold text-pastel-ink dark:text-night-ink pt-2 border-t border-pastel-lavenderDark/30 dark:border-night-border">
-                    <span>Total estimado</span>
-                    <span id="cart-total" class="text-lg text-pastel-sage dark:text-night-mint">$0</span>
-                </div>
-            </div>
-
-            <button id="open-checkout-btn" type="button"
-                class="w-full py-3.5 px-6 rounded-2xl bg-pastel-coral dark:bg-night-peach hover:bg-[#d1694d] disabled:opacity-40 disabled:pointer-events-none text-white dark:text-night-base font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-98">
-                <span>Finalizar Compra de Prueba</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-            </button>
+        <div class="about-sidebar">
+          <div class="info-tile lavender-tile">
+            <h3>🎨 Diseño Propio</h3>
+            <p id="aboutPillar1" class="editable-text" data-field="aboutPillar1">Paletas armoniosas y patrones pensados para brindar libertad de movimiento durante horas.</p>
+          </div>
+          <div class="info-tile mint-tile">
+            <h3>🌱 Compromiso Textil</h3>
+            <p id="aboutPillar2" class="editable-text" data-field="aboutPillar2">Priorizamos telas durables y lavables en casa para alargar la vida útil de cada vestuario.</p>
+          </div>
+          <div class="info-tile peach-tile">
+            <h3>📍 Taller &amp; Contacto</h3>
+            <p id="aboutContact" class="editable-text" data-field="aboutContact">Atención personalizada de lunes a sábado. Pedidos especiales y por unidad disponibles todo el año.</p>
+          </div>
         </div>
-    </aside>
+      </div>
+    </section>
+  </main>
 
-    <!-- ==================== MODAL DE CHECKOUT DE PRUEBA Y CONFIRMACIÓN ==================== -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-ink/50 dark:bg-black/70 backdrop-blur-xs">
-        <div class="bg-pastel-cream dark:bg-night-surface w-full max-w-lg rounded-[2rem] border border-white dark:border-night-border shadow-2xl overflow-hidden">
-            
-            <div id="checkout-form-view">
-                <div class="px-6 py-5 bg-gradient-to-r from-pastel-lavender via-pastel-peach to-pastel-mint dark:from-night-elevated dark:via-night-surface dark:to-night-elevated flex items-center justify-between border-b border-white dark:border-night-border">
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-pastel-sage dark:text-night-mint">Simulador de Pedido</span>
-                        <h3 class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink">Finalizar Compra de Prueba</h3>
-                    </div>
-                    <button id="close-checkout-btn" type="button" aria-label="Cerrar ventana"
-                        class="p-2 rounded-xl bg-white/70 dark:bg-night-base/70 hover:bg-white text-pastel-ink dark:text-night-ink transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-
-                <form id="checkout-form" class="p-6 space-y-4">
-                    <div class="p-3.5 rounded-2xl bg-pastel-mint/70 dark:bg-night-elevated border border-pastel-mintDark/60 dark:border-night-border flex items-center justify-between text-sm">
-                        <span class="text-pastel-ink dark:text-night-ink font-medium">Resumen del carrito:</span>
-                        <span id="checkout-summary-badge" class="font-bold text-pastel-sage dark:text-night-mint">0 unidades • $0</span>
-                    </div>
-
-                    <div>
-                        <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wide text-pastel-muted dark:text-night-muted mb-1.5">Nombre completo *</label>
-                        <input type="text" id="customer-name" required placeholder="Ej. Sofía Valdivia"
-                            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink focus:outline-none focus:ring-2 focus:ring-pastel-sage dark:focus:ring-night-mint">
-                    </div>
-
-                    <div>
-                        <label for="customer-email" class="block text-xs font-semibold uppercase tracking-wide text-pastel-muted dark:text-night-muted mb-1.5">Correo electrónico *</label>
-                        <input type="email" id="customer-email" required placeholder="sofia@ejemplo.cl"
-                            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink focus:outline-none focus:ring-2 focus:ring-pastel-sage dark:focus:ring-night-mint">
-                    </div>
-
-                    <div>
-                        <label for="customer-address" class="block text-xs font-semibold uppercase tracking-wide text-pastel-muted dark:text-night-muted mb-1.5">Dirección de envío *</label>
-                        <input type="text" id="customer-address" required placeholder="Av. Alemania 0450, Depto 302, Temuco"
-                            class="w-full px-4 py-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink focus:outline-none focus:ring-2 focus:ring-pastel-sage dark:focus:ring-night-mint">
-                    </div>
-
-                    <p class="text-xs text-pastel-muted dark:text-night-muted italic">
-                        * Este es un entorno de prueba interactivo: no se realizará ningún cobro real.
-                    </p>
-
-                    <div class="pt-2 flex flex-col-reverse sm:flex-row gap-3">
-                        <button type="button" id="cancel-checkout-btn" class="w-full sm:w-1/3 py-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-pastel-muted dark:text-night-muted font-semibold text-sm hover:bg-pastel-lavender/40 transition-colors">
-                            Volver
-                        </button>
-                        <button type="submit" class="w-full sm:w-2/3 py-3 rounded-xl bg-pastel-sage dark:bg-night-mint hover:bg-[#4e776b] text-white dark:text-night-base font-semibold text-sm shadow-md transition-all">
-                            Confirmar Pedido Simulado
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div id="checkout-success-view" class="hidden p-6 sm:p-8 text-center space-y-5">
-                <div class="w-16 h-16 rounded-full bg-pastel-mint dark:bg-night-elevated text-pastel-sage dark:text-night-mint mx-auto flex items-center justify-center border-4 border-white dark:border-night-border shadow-sm">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                </div>
-
-                <div>
-                    <span id="order-number-badge" class="inline-block px-3 py-1 rounded-full bg-pastel-lavender dark:bg-night-elevated text-pastel-ink dark:text-night-lavender text-xs font-bold tracking-wider mb-2">
-                        ORDEN #COL-0000
-                    </span>
-                    <h3 class="font-display font-bold text-2xl text-pastel-ink dark:text-night-ink">¡Pedido de Prueba Confirmado!</h3>
-                    <p id="order-customer-greeting" class="text-sm text-pastel-muted dark:text-night-muted mt-1">
-                        Gracias por comprar en Colibrí Disfraces.
-                    </p>
-                </div>
-
-                <div class="bg-white dark:bg-night-base rounded-2xl p-4 text-left border border-pastel-lavenderDark/50 dark:border-night-border space-y-2.5 text-sm">
-                    <div class="flex justify-between">
-                        <span class="text-pastel-muted dark:text-night-muted">Total de unidades:</span>
-                        <span id="order-summary-units" class="font-bold text-pastel-ink dark:text-night-ink">0 unidades</span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-pastel-muted dark:text-night-muted">Monto simulado:</span>
-                        <span id="order-summary-total" class="font-bold text-pastel-sage dark:text-night-mint">$0</span>
-                    </div>
-                    <div class="pt-2 border-t border-pastel-lavenderDark/30 dark:border-night-border">
-                        <span class="text-xs text-pastel-muted dark:text-night-muted block">Envío registrado a:</span>
-                        <span id="order-summary-address" class="text-xs font-medium text-pastel-ink dark:text-night-ink"></span>
-                    </div>
-                    <div id="order-items-list" class="pt-2 border-t border-pastel-lavenderDark/30 dark:border-night-border space-y-1 max-h-28 overflow-y-auto text-xs text-pastel-muted dark:text-night-muted"></div>
-                </div>
-
-                <button id="finish-order-btn" type="button"
-                    class="w-full py-3.5 rounded-2xl bg-pastel-coral dark:bg-night-peach hover:bg-[#d1694d] text-white dark:text-night-base font-semibold text-sm shadow-md transition-all">
-                    Seguir Explorando la Tienda
-                </button>
-            </div>
+  <!-- PESTAÑA 3: GUÍA DE TALLAS Y CUIDADOS -->
+  <main id="tab-guia" class="tab-panel">
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="pill-tag">📏 Ayuda al Comprador</span>
+            <h2>Guía de Tallas y Cuidados de Prendas</h2>
+            <p class="muted">Consulta nuestras medidas referenciales antes de elegir tus unidades.</p>
+          </div>
         </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>Tabla de Medidas Referenciales</h3>
+            <div class="table-wrap">
+              <table class="size-table">
+                <thead>
+                  <tr>
+                    <th>Talla</th>
+                    <th>Estatura Aprox.</th>
+                    <th>Contorno Pecho</th>
+                    <th>Cintura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Infantil (4-6)</strong></td>
+                    <td>105 – 118 cm</td>
+                    <td>58 – 63 cm</td>
+                    <td>54 – 57 cm</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Juvenil (8-12)</strong></td>
+                    <td>125 – 148 cm</td>
+                    <td>66 – 76 cm</td>
+                    <td>59 – 65 cm</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Adulto S</strong></td>
+                    <td>155 – 165 cm</td>
+                    <td>84 – 90 cm</td>
+                    <td>66 – 72 cm</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Adulto M</strong></td>
+                    <td>165 – 175 cm</td>
+                    <td>91 – 98 cm</td>
+                    <td>73 – 80 cm</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Adulto L</strong></td>
+                    <td>175 – 185 cm</td>
+                    <td>99 – 108 cm</td>
+                    <td>81 – 90 cm</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Talla Única</strong></td>
+                    <td colspan="3">Accesorios, capas y coronas con ajuste elástico o cintas regulables.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="guide-tips">
+            <div class="tip-box">
+              <h4>🧺 Lavado Delicado</h4>
+              <p>Lavar a mano con agua fría y jabón neutro. Evitar secadora en piezas con tul, lentejuelas o aplicaciones metálicas.</p>
+            </div>
+            <div class="tip-box">
+              <h4>🪄 Planchado a Vapor</h4>
+              <p>Para quitar arrugas en capas y vestidos de fantasía, utiliza vapor suave a 15 cm de distancia sin apoyar la plancha directamente.</p>
+            </div>
+            <div class="tip-box">
+              <h4>📦 Pedidos por Unidades</h4>
+              <p>Puedes combinar distintas tallas y modelos en un mismo carrito de prueba para simular cotizaciones grupales o individuales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Colibrí Disfraces</strong> — Tienda demo con sistema de compra por unidades y gestor visual.</p>
+      <p class="muted">Colores pastel adaptables • Modo Claro &amp; Oscuro</p>
+    </div>
+  </footer>
+
+  <!-- Cajón Lateral del Carrito (Drawer) -->
+  <div id="cartOverlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>🛍️ Tu Carrito por Unidades</h3>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Cerrar carrito">✕</button>
     </div>
 
-    <!-- ========================================================================================
-         MODALES DEL GESTOR MODIFICADOR VISUAL (PRODUCTOS, TEXTOS Y EXPORTACIÓN GITHUB)
-         ======================================================================================== -->
-    
-    <!-- Modal 1: Crear / Editar Disfraz (Nombre, Precio, Foto/Archivo, Categoría, Tallas) -->
-    <div id="product-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-ink/60 dark:bg-black/75 backdrop-blur-xs">
-        <div class="bg-pastel-cream dark:bg-night-surface w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-[2rem] border border-white dark:border-night-border shadow-2xl">
-            <div class="px-6 py-4 bg-white dark:bg-night-elevated border-b border-pastel-lavenderDark/40 dark:border-night-border flex items-center justify-between sticky top-0 z-10">
-                <h3 id="product-editor-title" class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Editar Disfraz</h3>
-                <button type="button" id="close-product-editor-btn" class="p-2 rounded-xl text-pastel-muted dark:text-night-muted hover:bg-pastel-lavender dark:hover:bg-night-surface">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <form id="product-editor-form" class="p-6 space-y-4">
-                <input type="hidden" id="edit-prod-id">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Nombre del disfraz *</label>
-                        <input type="text" id="edit-prod-name" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Precio por unidad ($) *</label>
-                        <input type="number" id="edit-prod-price" min="0" step="10" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Categoría *</label>
-                        <select id="edit-prod-category"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                            <option value="Superhéroes y Fantasía">Superhéroes y Fantasía</option>
-                            <option value="Animales y Naturaleza">Animales y Naturaleza</option>
-                            <option value="Época y Clásicos">Época y Clásicos</option>
-                            <option value="Infantil">Infantil</option>
-                            <option value="Accesorios">Accesorios</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Tallas (separadas por coma) *</label>
-                        <input type="text" id="edit-prod-sizes" required placeholder="Infantil, S, M, L"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Descripción corta *</label>
-                    <textarea id="edit-prod-desc" rows="2" required
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink"></textarea>
-                </div>
-
-                <!-- Sección de Imagen: Subir foto local o pegar URL -->
-                <div class="p-4 rounded-2xl bg-white dark:bg-night-base border border-pastel-lavenderDark/50 dark:border-night-border space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase text-pastel-ink dark:text-night-ink">Foto del Disfraz</span>
-                        <button type="button" id="clear-prod-image-btn" class="text-xs text-pastel-coral dark:text-night-peach hover:underline font-medium">
-                            Usar ilustración SVG por defecto
-                        </button>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <div id="edit-prod-preview" class="w-24 h-24 rounded-2xl bg-pastel-cream dark:bg-night-elevated border border-pastel-lavenderDark/40 dark:border-night-border flex items-center justify-center overflow-hidden shrink-0">
-                            <!-- Vista previa -->
-                        </div>
-
-                        <div class="flex-1 w-full space-y-2.5">
-                            <div>
-                                <label class="block text-[11px] font-semibold text-pastel-muted dark:text-night-muted mb-1">Subir foto desde tu dispositivo:</label>
-                                <input type="file" id="edit-prod-file" accept="image/*"
-                                    class="block w-full text-xs text-pastel-muted dark:text-night-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pastel-mint dark:file:bg-night-elevated file:text-pastel-sage dark:file:text-night-mint hover:file:opacity-90 cursor-pointer">
-                            </div>
-
-                            <div>
-                                <label class="block text-[11px] font-semibold text-pastel-muted dark:text-night-muted mb-1">O pegar enlace (URL) de imagen:</label>
-                                <input type="url" id="edit-prod-image-url" placeholder="https://ejemplo.com/foto-disfraz.jpg"
-                                    class="w-full px-3 py-2 rounded-xl bg-pastel-cream dark:bg-night-elevated border border-pastel-lavenderDark/50 dark:border-night-border text-xs text-pastel-ink dark:text-night-ink">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-                    <button type="button" id="delete-prod-btn" class="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-900/60 font-semibold text-xs hover:bg-red-100 transition-colors">
-                        Eliminar Disfraz
-                    </button>
-
-                    <div class="flex items-center gap-2 ml-auto">
-                        <button type="button" id="cancel-product-editor-btn" class="px-4 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-pastel-muted dark:text-night-muted font-semibold text-xs">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-pastel-sage dark:bg-night-mint text-white dark:text-night-base font-bold text-xs shadow-sm hover:opacity-95">
-                            Guardar Cambios
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
+    <div id="cartItemsContainer" class="drawer-body">
+      <!-- Items del carrito -->
     </div>
 
-    <!-- Modal 2: Editor de Textos (Portada y Sobre Nosotros) -->
-    <div id="content-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-ink/60 dark:bg-black/75 backdrop-blur-xs">
-        <div class="bg-pastel-cream dark:bg-night-surface w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[2rem] border border-white dark:border-night-border shadow-2xl">
-            <div class="px-6 py-4 bg-white dark:bg-night-elevated border-b border-pastel-lavenderDark/40 dark:border-night-border flex items-center justify-between">
-                <h3 id="content-editor-title" class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Editar Contenido</h3>
-                <button type="button" id="close-content-editor-btn" class="p-2 rounded-xl text-pastel-muted dark:text-night-muted hover:bg-pastel-lavender dark:hover:bg-night-surface">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
+    <div class="drawer-footer">
+      <div class="totals-row">
+        <span>Total Unidades:</span>
+        <strong id="cartTotalUnits">0</strong>
+      </div>
+      <div class="totals-row grand-total">
+        <span>Total Estimado:</span>
+        <strong id="cartTotalPrice">$0</strong>
+      </div>
 
-            <form id="content-editor-form" class="p-6 space-y-4">
-                <input type="hidden" id="content-editor-section">
-                <div id="content-editor-fields" class="space-y-4"></div>
-
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" id="cancel-content-editor-btn" class="px-4 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-pastel-muted dark:text-night-muted font-semibold text-xs">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-pastel-sage dark:bg-night-mint text-white dark:text-night-base font-bold text-xs shadow-sm">
-                        Aplicar Cambios
-                    </button>
-                </div>
-            </form>
-        </div>
+      <form id="checkoutForm" class="checkout-form">
+        <h4>Simular Pedido de Prueba</h4>
+        <input type="text" id="customerName" placeholder="Tu nombre o institución" required />
+        <input type="email" id="customerEmail" placeholder="correo@ejemplo.com" required />
+        <button type="submit" class="btn btn-primary btn-block">Confirmar Compra de Prueba</button>
+      </form>
     </div>
+  </aside>
 
-    <!-- Modal 3: Herramientas de Persistencia y Exportación para GitHub -->
-    <div id="cms-tools-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pastel-ink/60 dark:bg-black/75 backdrop-blur-xs">
-        <div class="bg-pastel-cream dark:bg-night-surface w-full max-w-lg rounded-[2rem] border border-white dark:border-night-border shadow-2xl overflow-hidden">
-            <div class="px-6 py-4 bg-white dark:bg-night-elevated border-b border-pastel-lavenderDark/40 dark:border-night-border flex items-center justify-between">
-                <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Guardar y Exportar Cambios</h3>
-                <button type="button" id="close-cms-tools-btn" class="p-2 rounded-xl text-pastel-muted dark:text-night-muted hover:bg-pastel-lavender dark:hover:bg-night-surface">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4 text-sm">
-                <p class="text-pastel-muted dark:text-night-muted text-xs leading-relaxed">
-                    Tus modificaciones se guardan automáticamente en este navegador. Si deseas publicar estos cambios en <strong>GitHub Pages</strong> para que todos los vean desde cualquier dispositivo, descarga el archivo <code>index.html</code> actualizado y súbelo a tu repositorio.
-                </p>
-
-                <button id="download-updated-html-btn" type="button"
-                    class="w-full py-3.5 px-4 rounded-2xl bg-pastel-sage dark:bg-night-mint text-white dark:text-night-base font-bold text-sm shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                    <span>Descargar index.html listo para GitHub</span>
-                </button>
-
-                <div class="grid grid-cols-2 gap-3 pt-2">
-                    <button id="export-json-btn" type="button"
-                        class="py-2.5 px-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-pastel-ink dark:text-night-ink font-semibold text-xs hover:bg-pastel-lavender/40 transition-colors">
-                        Exportar Respaldo (JSON)
-                    </button>
-
-                    <label class="py-2.5 px-3 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-pastel-ink dark:text-night-ink font-semibold text-xs hover:bg-pastel-mint/40 transition-colors text-center cursor-pointer">
-                        <span>Importar Respaldo (JSON)</span>
-                        <input type="file" id="import-json-input" accept=".json" class="hidden">
-                    </label>
-                </div>
-
-                <div class="pt-3 border-t border-pastel-lavenderDark/40 dark:border-night-border">
-                    <button id="reset-all-cms-btn" type="button"
-                        class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold text-pastel-coral dark:text-night-peach hover:bg-pastel-peach/40 dark:hover:bg-night-elevated transition-colors">
-                        Restaurar catálogo y textos originales
-                    </button>
-                </div>
-            </div>
-        </div>
+  <!-- Modal de Confirmación de Compra -->
+  <div id="orderModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h3>¡Pedido de Prueba Registrado!</h3>
+      <p id="orderSummaryText"></p>
+      <button id="closeOrderModal" class="btn btn-primary btn-block">Seguir Explorando</button>
     </div>
+  </div>
 
-    <!-- Notificación Toast Flotante -->
-    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="bg-pastel-ink dark:bg-night-elevated text-white dark:text-night-ink border border-white/10 dark:border-night-border px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-sm font-medium">
-            <span class="w-2.5 h-2.5 rounded-full bg-pastel-mintDark dark:bg-night-mint"></span>
-            <span id="toast-message">Disfraz agregado al carrito</span>
+  <!-- Modal Editor de Producto (Gestor Modificador) -->
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card editor-modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Editar Disfraz</h3>
+        <button id="closeProductModal" class="icon-btn" aria-label="Cerrar modal">✕</button>
+      </div>
+      <form id="productEditorForm" class="editor-form">
+        <input type="hidden" id="editProdId" />
+
+        <label>
+          <span>Nombre del disfraz</span>
+          <input type="text" id="editProdName" required />
+        </label>
+
+        <div class="form-row-2">
+          <label>
+            <span>Categoría</span>
+            <input type="text" id="editProdCategory" list="categorySuggestions" required />
+            <datalist id="categorySuggestions">
+              <option value="Fantasía y Héroes"></option>
+              <option value="Animales y Bosque"></option>
+              <option value="Época y Clásicos"></option>
+              <option value="Infantil"></option>
+              <option value="Accesorios"></option>
+            </datalist>
+          </label>
+
+          <label>
+            <span>Precio por unidad (CLP)</span>
+            <input type="number" id="editProdPrice" min="0" step="100" required />
+          </label>
         </div>
+
+        <label>
+          <span>Tallas disponibles (separadas por coma)</span>
+          <input type="text" id="editProdSizes" placeholder="Infantil, S, M, L" required />
+        </label>
+
+        <label>
+          <span>Descripción breve</span>
+          <textarea id="editProdDesc" rows="2" required></textarea>
+        </label>
+
+        <div class="image-upload-group">
+          <span>Imagen del disfraz (sube un archivo o pega una URL)</span>
+          <div class="image-inputs">
+            <input type="file" id="editProdImageFile" accept="image/*" />
+            <input type="text" id="editProdImageUrl" placeholder="https://... o emoji (ej. 🦋)" />
+          </div>
+          <div id="imagePreviewBox" class="image-preview-box">Vista previa</div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="deleteProdBtn" class="btn btn-danger">🗑️ Eliminar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+      </form>
     </div>
-
-    <!-- ==================== 6. PIE DE PÁGINA (FOOTER) ==================== -->
-    <footer class="bg-white dark:bg-night-surface border-t border-pastel-lavenderDark/40 dark:border-night-border mt-12 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-                
-                <!-- Columna 1: Marca -->
-                <div class="space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-pastel-mint dark:bg-night-elevated flex items-center justify-center">
-                            <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M44 21C41 18 36 18 33 21C29 25 26 32 22 41C20 45 16 51 13 55C18 52 24 47 28 43C34 37 40 31 44 26C46 24 46 22 44 21Z" fill="#5E8B7E"/>
-                                <path d="M31 27C22 13 11 6 5 7C9 16 17 25 27 31" fill="#E07A5F"/>
-                                <path d="M44 22L59 18L45 25Z" class="fill-pastel-ink dark:fill-night-ink"/>
-                            </svg>
-                        </div>
-                        <span class="font-display font-bold text-xl text-pastel-ink dark:text-night-ink">Colibrí <span class="text-pastel-sage dark:text-night-mint">Disfraces</span></span>
-                    </div>
-                    <p class="text-sm text-pastel-muted dark:text-night-muted leading-relaxed">
-                        Confección artesanal y venta por unidades de disfraces llenos de color, suavidad y fantasía para todas las edades.
-                    </p>
-                </div>
-
-                <!-- Columna 2: Navegación Rápida -->
-                <div class="space-y-3">
-                    <h4 class="font-display font-bold text-base text-pastel-ink dark:text-night-ink">Secciones</h4>
-                    <ul class="space-y-2 text-sm text-pastel-muted dark:text-night-muted">
-                        <li><button type="button" data-tab-target="tienda" class="tab-nav-trigger hover:text-pastel-sage dark:hover:text-night-mint transition-colors">Catálogo de Disfraces</button></li>
-                        <li><button type="button" data-tab-target="nosotros" class="tab-nav-trigger hover:text-pastel-sage dark:hover:text-night-mint transition-colors">Sobre Nosotros</button></li>
-                        <li><button type="button" data-tab-target="guia" class="tab-nav-trigger hover:text-pastel-sage dark:hover:text-night-mint transition-colors">Guía de Tallas y Cuidados</button></li>
-                    </ul>
-                </div>
-
-                <!-- Columna 3: Horarios y Contacto -->
-                <div class="space-y-3">
-                    <h4 class="font-display font-bold text-base text-pastel-ink dark:text-night-ink">Contacto y Horarios</h4>
-                    <ul class="space-y-2 text-sm text-pastel-muted dark:text-night-muted">
-                        <li id="footer-contact-text">📍 Calle Los Colibríes 428, Local 4, Temuco</li>
-                        <li>📞 +56 9 8765 4321 • hola@colibridisfraces.cl</li>
-                        <li>🕒 Lun - Vie: 10:00 – 19:30 hrs • Sáb: 10:30 – 15:00 hrs</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="mt-10 pt-6 border-t border-pastel-lavenderDark/30 dark:border-night-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pastel-muted dark:text-night-muted">
-                <p>© 2026 Colibrí Disfraces. Todos los derechos reservados.</p>
-                <p>Tienda interactiva con gestor visual • Venta por unidades</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== LÓGICA JAVASCRIPT DE LA TIENDA Y GESTOR VISUAL ==================== -->
-    <script>
-        /**
-         * Categorías disponibles
-         */
-        const CATEGORIES = [
-            {
-                id: 'Todos',
-                label: 'Todos',
-                bg: 'bg-pastel-lavender dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-ink dark:text-night-lavender" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`
-            },
-            {
-                id: 'Superhéroes y Fantasía',
-                label: 'Fantasía y Héroes',
-                bg: 'bg-pastel-mint dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-sage dark:text-night-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`
-            },
-            {
-                id: 'Animales y Naturaleza',
-                label: 'Animales y Bosque',
-                bg: 'bg-pastel-peach dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-coral dark:text-night-peach" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 6 5.5 6 10a6 6 0 11-12 0c0-4.5 3.5-7 6-10z"/></svg>`
-            },
-            {
-                id: 'Época y Clásicos',
-                label: 'Época y Clásicos',
-                bg: 'bg-pastel-lavender dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-ink dark:text-night-lavender" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l4-6 5 5 5-5 4 6v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7z"/></svg>`
-            },
-            {
-                id: 'Infantil',
-                label: 'Infantil',
-                bg: 'bg-pastel-mint dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-sage dark:text-night-mint" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
-            },
-            {
-                id: 'Accesorios',
-                label: 'Accesorios',
-                bg: 'bg-pastel-peach dark:bg-night-elevated',
-                icon: `<svg class="w-6 h-6 text-pastel-coral dark:text-night-peach" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`
-            }
-        ];
-
-        const DEFAULT_SVG_ICON = `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><circle cx="60" cy="60" r="36" fill="#D8CEFF" fill-opacity="0.5"/><path d="M60 32L66 50H84L70 61L75 79L60 68L45 79L50 61L36 50H54L60 32Z" fill="#5E8B7E"/></svg>`;
-
-        /**
-         * Datos iniciales predeterminados (Pueden sobrescribirse desde el Gestor Visual o al exportar HTML)
-         */
-        const DEFAULT_SITE_DATA = /*SITE_DATA_START*/{
-            hero: {
-                badge: 'Nueva Colección Primavera - Verano',
-                title: 'Viste tus sueños con la ligereza de un colibrí',
-                subtitle: 'En Colibrí Disfraces diseñamos atuendos cómodos, suaves y llenos de encanto para fiestas temáticas, obras escolares y celebraciones inolvidables. Selecciona tus unidades y prueba nuestro simulador de compra al instante.'
-            },
-            about: {
-                title: 'Creamos disfraces ligeros, suaves y llenos de imaginación',
-                story: 'Colibrí Disfraces nació en un pequeño taller familiar con una idea sencilla: que disfrazarse sea tan cómodo como jugar con tu ropa favorita. Nos alejamos de las telas ásperas o rígidas para confeccionar prendas respirables, con costuras delicadas y colores armoniosos.\n\nCada pieza es pensada tanto para celebraciones escolares y cumpleaños como para sesiones fotográficas y obras teatrales, ofreciendo venta flexible por unidades sin mínimos exigidos.',
-                mission: '"Nuestra misión es acompañar cada etapa creativa con vestuarios seguros, duraderos y accesibles por unidad."',
-                contact: 'Calle Los Colibríes 428, Local 4, Temuco • Lunes a Viernes de 10:00 a 19:30 hrs.'
-            },
-            products: [
-                {
-                    id: 'prod-1',
-                    name: 'Hada del Bosque Lavanda',
-                    category: 'Superhéroes y Fantasía',
-                    price: 26990,
-                    sizes: ['Infantil', 'S', 'M', 'L'],
-                    cardBg: 'from-pastel-lavender to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Vestido de tul suave en tonos malva con alas translúcidas desmontables.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M60 58C38 35 18 32 22 54C25 68 44 68 60 64" fill="#D8CEFF" stroke="#5E8B7E" stroke-width="2"/><path d="M60 58C82 35 102 32 98 54C95 68 76 68 60 64" fill="#D8CEFF" stroke="#5E8B7E" stroke-width="2"/><path d="M48 44H72L68 62L82 96H38L52 62L48 44Z" fill="#BCE3D1" stroke="#5E8B7E" stroke-width="2" stroke-linejoin="round"/><line x1="84" y1="36" x2="74" y2="66" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/><path d="M84 28L86 34L92 36L86 38L84 44L82 38L76 36L82 34L84 28Z" fill="#FFD5BE" stroke="#E07A5F" stroke-width="1.5"/></svg>`
-                },
-                {
-                    id: 'prod-2',
-                    name: 'Colibrí Esmeralda Mágico',
-                    category: 'Animales y Naturaleza',
-                    price: 28990,
-                    sizes: ['Infantil', 'S', 'M'],
-                    cardBg: 'from-pastel-mint to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Capa con plumaje estilizado en verde salvia y capucha con pico suave.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M60 32C35 38 20 62 18 90C36 84 48 86 60 94C72 86 84 84 102 90C100 62 85 38 60 32Z" fill="#5E8B7E"/><path d="M60 32C44 42 36 64 36 86C44 83 52 85 60 90C68 85 76 83 84 86C84 64 76 42 60 32Z" fill="#BCE3D1"/><path d="M50 40H70L65 65H55L50 40Z" fill="#FFD5BE"/><circle cx="60" cy="36" r="5" fill="#E07A5F"/></svg>`
-                },
-                {
-                    id: 'prod-3',
-                    name: 'Caballero de la Aurora',
-                    category: 'Época y Clásicos',
-                    price: 29990,
-                    sizes: ['S', 'M', 'L'],
-                    cardBg: 'from-pastel-peach to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Túnica medieval acolchada con emblema solar y capa ligera de algodón.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M40 36L60 28L80 36L88 60L76 64L74 96H46L44 64L32 60L40 36Z" fill="#FFF0E8" stroke="#E07A5F" stroke-width="2"/><path d="M51 46H69V60C69 68 60 73 60 73C60 73 51 68 51 60V46Z" fill="#D8CEFF" stroke="#373543" stroke-width="2"/><rect x="45" y="66" width="30" height="6" rx="2" fill="#5E8B7E"/></svg>`
-                },
-                {
-                    id: 'prod-4',
-                    name: 'Zorrito del Bosque Otoñal',
-                    category: 'Infantil',
-                    price: 22990,
-                    sizes: ['Infantil', 'S'],
-                    cardBg: 'from-pastel-peach to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Enterito de felpa respirable con orejitas y cola esponjosa integrada.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M36 46L32 24L50 36Z" fill="#E07A5F"/><path d="M84 46L88 24L70 36Z" fill="#E07A5F"/><path d="M32 54C32 38 45 32 60 32C75 32 88 38 88 54C88 72 72 84 60 88C48 84 32 72 32 54Z" fill="#FFD5BE" stroke="#E07A5F" stroke-width="2"/><path d="M33 56C42 56 50 66 60 86C44 82 34 70 33 56Z" fill="#FDFBF7"/><path d="M87 56C78 56 70 66 60 86C76 82 86 70 87 56Z" fill="#FDFBF7"/><circle cx="60" cy="72" r="4" fill="#373543"/><circle cx="48" cy="54" r="2.5" fill="#373543"/><circle cx="72" cy="54" r="2.5" fill="#373543"/></svg>`
-                },
-                {
-                    id: 'prod-5',
-                    name: 'Guardián Estelar Pastel',
-                    category: 'Superhéroes y Fantasía',
-                    price: 27490,
-                    sizes: ['Infantil', 'S', 'M', 'L'],
-                    cardBg: 'from-pastel-lavender to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Traje elástico satinado con antifaz suave y capa reversible menta-lavanda.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M38 38L24 88H96L82 38H38Z" fill="#D8CEFF"/><path d="M42 36H78L74 84H46L42 36Z" fill="#5E8B7E"/><path d="M60 45L63 53H71L65 58L67 66L60 61L53 66L55 58L49 53H57L60 45Z" fill="#FFD5BE"/><rect x="45" y="70" width="30" height="5" fill="#E07A5F"/></svg>`
-                },
-                {
-                    id: 'prod-6',
-                    name: 'Dama Renacentista Menta',
-                    category: 'Época y Clásicos',
-                    price: 34990,
-                    sizes: ['S', 'M', 'L'],
-                    cardBg: 'from-pastel-mint to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Vestido largo de caída fluida con mangas acampanadas y lazo de terciopelo.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M50 52H70L88 96H32L50 52Z" fill="#EAF7F1" stroke="#5E8B7E" stroke-width="2"/><path d="M48 34H72L70 52H50L48 34Z" fill="#BCE3D1" stroke="#5E8B7E" stroke-width="2"/><path d="M48 36L34 56L44 58L50 44" fill="#D8CEFF"/><path d="M72 36L86 56L76 58L70 44" fill="#D8CEFF"/></svg>`
-                },
-                {
-                    id: 'prod-7',
-                    name: 'Conejito Nube de Algodón',
-                    category: 'Infantil',
-                    price: 21990,
-                    sizes: ['Infantil', 'S'],
-                    cardBg: 'from-pastel-lavender to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Conjunto ultra suave en tono crema con capucha de orejas largas y pompones.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><rect x="44" y="18" width="11" height="34" rx="5.5" fill="#FDFBF7" stroke="#D8CEFF" stroke-width="2.5"/><rect x="65" y="18" width="11" height="34" rx="5.5" fill="#FDFBF7" stroke="#D8CEFF" stroke-width="2.5"/><rect x="47" y="23" width="5" height="22" rx="2.5" fill="#FFD5BE"/><rect x="68" y="23" width="5" height="22" rx="2.5" fill="#FFD5BE"/><circle cx="60" cy="68" r="24" fill="#FDFBF7" stroke="#D8CEFF" stroke-width="2.5"/><circle cx="52" cy="64" r="2.5" fill="#373543"/><circle cx="68" cy="64" r="2.5" fill="#373543"/><path d="M57 72L60 75L63 72" stroke="#E07A5F" stroke-width="2" stroke-linecap="round"/></svg>`
-                },
-                {
-                    id: 'prod-8',
-                    name: 'Set Corona Floral y Antifaz',
-                    category: 'Accesorios',
-                    price: 12990,
-                    sizes: ['Única'],
-                    cardBg: 'from-pastel-peach to-white dark:from-night-elevated dark:to-night-surface',
-                    description: 'Corona artesanal de flores pastel con antifaz satinado ajustable.',
-                    imageUrl: '',
-                    svg: `<svg viewBox="0 0 120 120" class="w-28 h-28" fill="none"><path d="M32 54L40 34L52 46L60 30L68 46L80 34L88 54H32Z" fill="#FFD5BE" stroke="#E07A5F" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="34" r="4" fill="#D8CEFF"/><circle cx="60" cy="30" r="4.5" fill="#BCE3D1"/><circle cx="80" cy="34" r="4" fill="#D8CEFF"/><path d="M30 74C30 64 46 62 60 68C74 62 90 64 90 74C90 84 76 88 64 82H56C44 88 30 84 30 74Z" fill="#F3EFFF" stroke="#5E8B7E" stroke-width="2"/><circle cx="46" cy="74" r="4.5" fill="#FDFBF7" stroke="#373543" stroke-width="1.5"/><circle cx="74" cy="74" r="4.5" fill="#FDFBF7" stroke="#373543" stroke-width="1.5"/></svg>`
-                }
-            ]
-        }/*SITE_DATA_END*/;
-
-        const STORAGE_KEY = 'colibri_disfraces_cms_v1';
-
-        /**
-         * Carga los datos guardados en localStorage o usa los predeterminados
-         */
-        function loadSiteData() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
-                const parsed = JSON.parse(raw);
-                return {
-                    hero: { ...DEFAULT_SITE_DATA.hero, ...(parsed.hero || {}) },
-                    about: { ...DEFAULT_SITE_DATA.about, ...(parsed.about || {}) },
-                    products: Array.isArray(parsed.products) ? parsed.products : JSON.parse(JSON.stringify(DEFAULT_SITE_DATA.products))
-                };
-            } catch (e) {
-                return JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
-            }
-        }
-
-        function saveSiteData() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
-            } catch (e) {
-                showToast('Aviso: Imagen muy pesada para guardar en memoria local. Usa Exportar HTML.');
-            }
-        }
-
-        let siteData = loadSiteData();
-
-        /**
-         * Estado de la interfaz
-         */
-        const state = {
-            activeTab: 'tienda',
-            editMode: false,
-            selectedCategory: 'Todos',
-            searchQuery: '',
-            cardSelections: {},
-            cart: []
-        };
-
-        function syncCardSelections() {
-            siteData.products.forEach(prod => {
-                if (!state.cardSelections[prod.id]) {
-                    state.cardSelections[prod.id] = {
-                        qty: 1,
-                        size: prod.sizes[0] || 'Única'
-                    };
-                } else if (!prod.sizes.includes(state.cardSelections[prod.id].size)) {
-                    state.cardSelections[prod.id].size = prod.sizes[0] || 'Única';
-                }
-            });
-        }
-        syncCardSelections();
-
-        function formatCurrency(amount) {
-            return '$' + Number(amount).toLocaleString('es-CL');
-        }
-
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
-            
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2800);
-        }
-
-        /**
-         * 1. MODO OSCURO SUAVE (Toggle y persistencia)
-         */
-        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-            const html = document.documentElement;
-            const isDark = html.classList.toggle('dark');
-            localStorage.setItem('colibri_theme', isDark ? 'dark' : 'light');
-            showToast(isDark ? 'Modo oscuro suave activado' : 'Modo claro pastel activado');
-        });
-
-        /**
-         * 2. NAVEGACIÓN POR PESTAÑAS (Catálogo, Sobre Nosotros, Guía)
-         */
-        function switchTab(tabName) {
-            state.activeTab = tabName;
-
-            // Mostrar/ocultar vistas
-            document.querySelectorAll('.tab-view').forEach(view => {
-                view.classList.add('hidden');
-            });
-            const targetView = document.getElementById(`tab-view-${tabName}`);
-            if (targetView) targetView.classList.remove('hidden');
-
-            // Actualizar estilos de botones en barra superior
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                const isTarget = btn.dataset.tabTarget === tabName;
-                if (isTarget) {
-                    btn.classList.add('bg-pastel-sage', 'dark:bg-night-mint', 'text-white', 'dark:text-night-base', 'shadow-2xs');
-                    btn.classList.remove('text-pastel-muted', 'dark:text-night-muted', 'hover:text-pastel-ink', 'dark:hover:text-night-ink');
-                } else {
-                    btn.classList.remove('bg-pastel-sage', 'dark:bg-night-mint', 'text-white', 'dark:text-night-base', 'shadow-2xs');
-                    btn.classList.add('text-pastel-muted', 'dark:text-night-muted', 'hover:text-pastel-ink', 'dark:hover:text-night-ink');
-                }
-            });
-
-            // Cerrar menú móvil y subir suavemente
-            document.getElementById('mobile-menu').classList.add('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        document.querySelectorAll('.tab-btn, .mobile-tab-btn, .tab-nav-trigger').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const target = btn.dataset.tabTarget;
-                if (target) switchTab(target);
-            });
-        });
-
-        /**
-         * Renderiza los textos editables de Portada y Sobre Nosotros
-         */
-        function renderEditableTexts() {
-            document.getElementById('hero-badge-text').textContent = siteData.hero.badge;
-            document.getElementById('hero-title-text').textContent = siteData.hero.title;
-            document.getElementById('hero-subtitle-text').textContent = siteData.hero.subtitle;
-
-            document.getElementById('about-title-text').textContent = siteData.about.title;
-            document.getElementById('about-story-text').textContent = siteData.about.story;
-            document.getElementById('about-mission-text').textContent = siteData.about.mission;
-            document.getElementById('about-contact-text').textContent = siteData.about.contact;
-            document.getElementById('footer-contact-text').textContent = '📍 ' + siteData.about.contact.split('•')[0].trim();
-        }
-
-        /**
-         * Renderiza Categorías
-         */
-        function renderCategories() {
-            const container = document.getElementById('category-filters');
-            container.innerHTML = CATEGORIES.map(cat => {
-                const isActive = state.selectedCategory === cat.id;
-                const activeClasses = isActive
-                    ? 'ring-2 ring-pastel-sage dark:ring-night-mint bg-white dark:bg-night-surface shadow-soft dark:shadow-night scale-[1.02]'
-                    : 'bg-white/75 dark:bg-night-surface/70 hover:bg-white dark:hover:bg-night-surface border border-pastel-lavenderDark/40 dark:border-night-border hover:shadow-card';
-
-                return `
-                    <button type="button" data-category="${cat.id}"
-                        class="category-btn flex flex-col items-center justify-center p-4 rounded-2xl transition-all duration-200 text-center group ${activeClasses}">
-                        <div class="w-12 h-12 rounded-2xl ${cat.bg} flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
-                            ${cat.icon}
-                        </div>
-                        <span class="font-display font-bold text-xs sm:text-sm text-pastel-ink dark:text-night-ink leading-tight">
-                            ${cat.label}
-                        </span>
-                        ${isActive ? '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pastel-coral dark:bg-night-peach"></span>' : ''}
-                    </button>
-                `;
-            }).join('');
-
-            container.querySelectorAll('.category-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.selectedCategory = btn.dataset.category;
-                    renderCategories();
-                    renderProducts();
-                });
-            });
-        }
-
-        /**
-         * Genera el visual de un producto (Foto personalizada o ilustración SVG)
-         */
-        function getProductMediaHTML(product, isThumb = false) {
-            if (product.imageUrl && product.imageUrl.trim() !== '') {
-                const sizeClass = isThumb ? 'w-full h-full object-cover' : 'w-full h-44 object-cover rounded-2xl shadow-2xs';
-                return `<img src="${product.imageUrl}" alt="${product.name}" class="${sizeClass}" onerror="this.style.display='none'">`;
-            }
-            return product.svg || DEFAULT_SVG_ICON;
-        }
-
-        /**
-         * Renderiza Catálogo de Productos
-         */
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const emptyState = document.getElementById('empty-catalog-state');
-            const countLabel = document.getElementById('catalog-count');
-            const activePill = document.getElementById('active-category-pill');
-
-            activePill.textContent = state.selectedCategory;
-
-            const filtered = siteData.products.filter(product => {
-                const matchesCategory = state.selectedCategory === 'Todos' || product.category === state.selectedCategory;
-                const matchesSearch = product.name.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
-                                      product.description.toLowerCase().includes(state.searchQuery.toLowerCase());
-                return matchesCategory && matchesSearch;
-            });
-
-            countLabel.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'disfraz disponible' : 'disfraces disponibles'} por unidad`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-
-            grid.innerHTML = filtered.map(product => {
-                const selection = state.cardSelections[product.id] || { qty: 1, size: product.sizes[0] || 'Única' };
-                const sizeOptions = product.sizes.map(sz => 
-                    `<option value="${sz}" ${selection.size === sz ? 'selected' : ''}>Talla ${sz}</option>`
-                ).join('');
-
-                const hasCustomImg = product.imageUrl && product.imageUrl.trim() !== '';
-
-                return `
-                    <article class="relative bg-white dark:bg-night-surface rounded-[1.75rem] border border-pastel-lavenderDark/40 dark:border-night-border shadow-card dark:shadow-night hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden group">
-                        
-                        <!-- Botón Editar Producto (Visible solo en Modo Edición) -->
-                        <button type="button" data-edit-id="${product.id}"
-                            class="edit-prod-trigger ${state.editMode ? 'flex' : 'hidden'} absolute top-3 right-3 z-20 px-3 py-1.5 rounded-xl bg-pastel-coral dark:bg-night-peach text-white dark:text-night-base font-bold text-xs shadow-md hover:scale-105 transition-transform items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                            </svg>
-                            <span>Editar</span>
-                        </button>
-
-                        <!-- Visual del Disfraz -->
-                        <div class="relative bg-gradient-to-b ${product.cardBg || 'from-pastel-lavender to-white dark:from-night-elevated dark:to-night-surface'} ${hasCustomImg ? 'p-3' : 'pt-6 pb-4 px-6'} h-52 flex items-center justify-center border-b border-pastel-lavenderDark/20 dark:border-night-border overflow-hidden">
-                            <span class="absolute top-3.5 left-3.5 z-10 px-2.5 py-1 rounded-full bg-white/90 dark:bg-night-base/85 text-[11px] font-semibold text-pastel-muted dark:text-night-muted shadow-2xs">
-                                ${product.category}
-                            </span>
-                            <div class="w-full h-full flex items-center justify-center transform group-hover:scale-105 transition-transform duration-300">
-                                ${getProductMediaHTML(product, false)}
-                            </div>
-                        </div>
-
-                        <!-- Información y Controles por Unidad -->
-                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div>
-                                <h3 class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink leading-snug">
-                                    ${product.name}
-                                </h3>
-                                <p class="text-xs text-pastel-muted dark:text-night-muted mt-1.5 line-clamp-2 leading-relaxed">
-                                    ${product.description}
-                                </p>
-                            </div>
-
-                            <div class="space-y-3 pt-2 border-t border-pastel-lavenderDark/30 dark:border-night-border">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div>
-                                        <span class="text-[11px] text-pastel-muted dark:text-night-muted block">Precio por unidad</span>
-                                        <span class="font-display font-bold text-xl text-pastel-sage dark:text-night-mint">${formatCurrency(product.price)}</span>
-                                    </div>
-
-                                    <select aria-label="Seleccionar talla para ${product.name}" data-product-id="${product.id}"
-                                        class="size-selector px-3 py-2 rounded-xl bg-pastel-cream dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-xs font-semibold text-pastel-ink dark:text-night-ink focus:outline-none focus:ring-2 focus:ring-pastel-sage dark:focus:ring-night-mint">
-                                        ${sizeOptions}
-                                    </select>
-                                </div>
-
-                                <div class="flex items-center gap-2">
-                                    <div class="inline-flex items-center rounded-xl bg-pastel-cream dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border p-1">
-                                        <button type="button" data-action="decrease" data-product-id="${product.id}" aria-label="Disminuir unidades"
-                                            class="qty-control-btn w-8 h-8 rounded-lg flex items-center justify-center text-pastel-ink dark:text-night-ink hover:bg-pastel-lavender dark:hover:bg-night-elevated font-bold transition-colors">
-                                            −
-                                        </button>
-                                        <span id="card-qty-${product.id}" class="w-8 text-center text-sm font-bold text-pastel-ink dark:text-night-ink select-none">
-                                            ${selection.qty}
-                                        </span>
-                                        <button type="button" data-action="increase" data-product-id="${product.id}" aria-label="Aumentar unidades"
-                                            class="qty-control-btn w-8 h-8 rounded-lg flex items-center justify-center text-pastel-ink dark:text-night-ink hover:bg-pastel-mint dark:hover:bg-night-elevated font-bold transition-colors">
-                                            +
-                                        </button>
-                                    </div>
-
-                                    <button type="button" data-product-id="${product.id}"
-                                        class="add-to-cart-btn flex-1 py-2.5 px-3 rounded-xl bg-pastel-sage dark:bg-night-mint hover:bg-[#4e776b] dark:hover:bg-[#75b8a1] text-white dark:text-night-base font-semibold text-xs sm:text-sm shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5">
-                                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                                        </svg>
-                                        <span>Agregar</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            attachProductCardEvents();
-        }
-
-        function attachProductCardEvents() {
-            document.querySelectorAll('.size-selector').forEach(select => {
-                select.addEventListener('change', (e) => {
-                    const id = e.target.dataset.productId;
-                    state.cardSelections[id].size = e.target.value;
-                });
-            });
-
-            document.querySelectorAll('.qty-control-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = btn.dataset.productId;
-                    const action = btn.dataset.action;
-                    const current = state.cardSelections[id].qty;
-
-                    if (action === 'increase' && current < 50) {
-                        state.cardSelections[id].qty = current + 1;
-                    } else if (action === 'decrease' && current > 1) {
-                        state.cardSelections[id].qty = current - 1;
-                    }
-
-                    const qtySpan = document.getElementById(`card-qty-${id}`);
-                    if (qtySpan) qtySpan.textContent = state.cardSelections[id].qty;
-                });
-            });
-
-            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    addToCart(btn.dataset.productId);
-                });
-            });
-
-            document.querySelectorAll('.edit-prod-trigger').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    openProductEditor(btn.dataset.editId);
-                });
-            });
-        }
-
-        /**
-         * Carrito de Compras
-         */
-        function addToCart(productId) {
-            const product = siteData.products.find(p => p.id === productId);
-            if (!product) return;
-
-            const { qty, size } = state.cardSelections[productId];
-            const itemKey = `${productId}-${size}`;
-
-            const existingItem = state.cart.find(item => item.key === itemKey);
-            if (existingItem) {
-                existingItem.qty += qty;
-            } else {
-                state.cart.push({
-                    key: itemKey,
-                    productId: product.id,
-                    name: product.name,
-                    price: product.price,
-                    size: size,
-                    qty: qty,
-                    imageUrl: product.imageUrl || '',
-                    svg: product.svg || DEFAULT_SVG_ICON
-                });
-            }
-
-            state.cardSelections[productId].qty = 1;
-            const qtySpan = document.getElementById(`card-qty-${productId}`);
-            if (qtySpan) qtySpan.textContent = '1';
-
-            updateCartUI();
-            
-            const badge = document.getElementById('cart-badge');
-            badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 220);
-
-            showToast(`+${qty} ${qty === 1 ? 'unidad' : 'unidades'} de "${product.name}" (Talla ${size})`);
-        }
-
-        function updateCartUI() {
-            const badge = document.getElementById('cart-badge');
-            const drawerSummary = document.getElementById('drawer-units-summary');
-            const itemsContainer = document.getElementById('cart-items-container');
-            const totalUnitsEl = document.getElementById('cart-total-units');
-            const subtotalEl = document.getElementById('cart-subtotal');
-            const totalEl = document.getElementById('cart-total');
-            const checkoutBtn = document.getElementById('open-checkout-btn');
-
-            const totalUnits = state.cart.reduce((acc, item) => acc + item.qty, 0);
-            const totalAmount = state.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-
-            badge.textContent = totalUnits;
-            drawerSummary.textContent = `${totalUnits} ${totalUnits === 1 ? 'unidad seleccionada' : 'unidades seleccionadas'}`;
-            totalUnitsEl.textContent = totalUnits;
-            subtotalEl.textContent = formatCurrency(totalAmount);
-            totalEl.textContent = formatCurrency(totalAmount);
-
-            checkoutBtn.disabled = state.cart.length === 0;
-
-            if (state.cart.length === 0) {
-                itemsContainer.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-                        <div class="w-16 h-16 rounded-full bg-pastel-lavender dark:bg-night-elevated flex items-center justify-center text-pastel-muted dark:text-night-muted mb-4">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                            </svg>
-                        </div>
-                        <p class="font-display font-bold text-lg text-pastel-ink dark:text-night-ink">Tu carrito está vacío</p>
-                        <p class="text-xs text-pastel-muted dark:text-night-muted mt-1 max-w-xs">
-                            Explora nuestro catálogo y elige tus disfraces favoritos por unidades.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            itemsContainer.innerHTML = state.cart.map(item => `
-                <div class="bg-white dark:bg-night-surface p-4 rounded-2xl border border-pastel-lavenderDark/40 dark:border-night-border shadow-2xs flex gap-3.5 items-center">
-                    <div class="w-16 h-16 rounded-xl bg-pastel-cream dark:bg-night-base flex items-center justify-center shrink-0 overflow-hidden p-1">
-                        ${item.imageUrl ? `<img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover rounded-lg">` : `<div class="scale-50 origin-center">${item.svg}</div>`}
-                    </div>
-
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-start justify-between gap-2">
-                            <h4 class="font-display font-bold text-sm text-pastel-ink dark:text-night-ink truncate">${item.name}</h4>
-                            <button type="button" data-key="${item.key}" aria-label="Eliminar artículo"
-                                class="remove-cart-item text-pastel-muted dark:text-night-muted hover:text-pastel-coral dark:hover:text-night-peach p-1 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        <p class="text-xs text-pastel-muted dark:text-night-muted">Talla: <strong class="text-pastel-ink dark:text-night-ink">${item.size}</strong> • ${formatCurrency(item.price)} c/u</p>
-
-                        <div class="flex items-center justify-between mt-2.5">
-                            <div class="inline-flex items-center rounded-lg bg-pastel-cream dark:bg-night-base border border-pastel-lavenderDark/50 dark:border-night-border p-0.5">
-                                <button type="button" data-key="${item.key}" data-delta="-1" aria-label="Restar unidad"
-                                    class="cart-qty-btn w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold hover:bg-pastel-lavender dark:hover:bg-night-elevated transition-colors">
-                                    −
-                                </button>
-                                <span class="px-2.5 text-xs font-bold text-pastel-ink dark:text-night-ink">${item.qty}</span>
-                                <button type="button" data-key="${item.key}" data-delta="1" aria-label="Sumar unidad"
-                                    class="cart-qty-btn w-7 h-7 rounded-md flex items-center justify-center text-xs font-bold hover:bg-pastel-mint dark:hover:bg-night-elevated transition-colors">
-                                    +
-                                </button>
-                            </div>
-
-                            <span class="font-display font-bold text-sm text-pastel-sage dark:text-night-mint">
-                                ${formatCurrency(item.price * item.qty)}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            itemsContainer.querySelectorAll('.cart-qty-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const index = state.cart.findIndex(item => item.key === btn.dataset.key);
-                    if (index === -1) return;
-                    state.cart[index].qty += parseInt(btn.dataset.delta, 10);
-                    if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
-                    updateCartUI();
-                });
-            });
-
-            itemsContainer.querySelectorAll('.remove-cart-item').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.cart = state.cart.filter(item => item.key !== btn.dataset.key);
-                    updateCartUI();
-                });
-            });
-        }
-
-        const cartDrawer = document.getElementById('cart-drawer');
-        const cartOverlay = document.getElementById('cart-overlay');
-
-        function openCart() {
-            cartOverlay.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                cartOverlay.classList.remove('opacity-0');
-                cartDrawer.classList.remove('translate-x-full');
-            });
-        }
-
-        function closeCart() {
-            cartOverlay.classList.add('opacity-0');
-            cartDrawer.classList.add('translate-x-full');
-            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
-        }
-
-        document.getElementById('open-cart-btn').addEventListener('click', openCart);
-        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
-        cartOverlay.addEventListener('click', closeCart);
-
-        /**
-         * Checkout Simulado
-         */
-        const checkoutModal = document.getElementById('checkout-modal');
-        const checkoutFormView = document.getElementById('checkout-form-view');
-        const checkoutSuccessView = document.getElementById('checkout-success-view');
-        const checkoutForm = document.getElementById('checkout-form');
-
-        document.getElementById('open-checkout-btn').addEventListener('click', () => {
-            if (state.cart.length === 0) return;
-            const totalUnits = state.cart.reduce((acc, item) => acc + item.qty, 0);
-            const totalAmount = state.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-            document.getElementById('checkout-summary-badge').textContent = `${totalUnits} ${totalUnits === 1 ? 'unidad' : 'unidades'} • ${formatCurrency(totalAmount)}`;
-            checkoutFormView.classList.remove('hidden');
-            checkoutSuccessView.classList.add('hidden');
-            closeCart();
-            checkoutModal.classList.remove('hidden');
-            checkoutModal.classList.add('flex');
-        });
-
-        function closeCheckoutModal() {
-            checkoutModal.classList.add('hidden');
-            checkoutModal.classList.remove('flex');
-        }
-
-        document.getElementById('close-checkout-btn').addEventListener('click', closeCheckoutModal);
-        document.getElementById('cancel-checkout-btn').addEventListener('click', closeCheckoutModal);
-        document.getElementById('finish-order-btn').addEventListener('click', closeCheckoutModal);
-
-        checkoutForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('customer-name').value.trim();
-            const email = document.getElementById('customer-email').value.trim();
-            const address = document.getElementById('customer-address').value.trim();
-
-            const totalUnits = state.cart.reduce((acc, item) => acc + item.qty, 0);
-            const totalAmount = state.cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-            const orderCode = 'COL-' + Math.floor(1000 + Math.random() * 9000);
-
-            document.getElementById('order-number-badge').textContent = `ORDEN #${orderCode}`;
-            document.getElementById('order-customer-greeting').textContent = `¡Gracias ${name}! Enviamos el comprobante simulado a ${email}.`;
-            document.getElementById('order-summary-units').textContent = `${totalUnits} ${totalUnits === 1 ? 'unidad' : 'unidades'}`;
-            document.getElementById('order-summary-total').textContent = formatCurrency(totalAmount);
-            document.getElementById('order-summary-address').textContent = address;
-
-            document.getElementById('order-items-list').innerHTML = state.cart.map(item => `
-                <div class="flex justify-between">
-                    <span>• ${item.qty}x ${item.name} (Talla ${item.size})</span>
-                    <span class="font-medium text-pastel-ink dark:text-night-ink">${formatCurrency(item.price * item.qty)}</span>
-                </div>
-            `).join('');
-
-            state.cart = [];
-            updateCartUI();
-            checkoutForm.reset();
-
-            checkoutFormView.classList.add('hidden');
-            checkoutSuccessView.classList.remove('hidden');
-        });
-
-        /**
-         * ====================================================================================
-         * 3. GESTOR MODIFICADOR VISUAL DE LA PÁGINA (MODO EDICIÓN)
-         * ====================================================================================
-         */
-        function setEditMode(enabled) {
-            state.editMode = enabled;
-            const banner = document.getElementById('edit-mode-banner');
-            const toggleBtn = document.getElementById('toggle-edit-mode-btn');
-
-            if (enabled) {
-                banner.classList.remove('hidden');
-                toggleBtn.classList.add('ring-2', 'ring-pastel-coral', 'dark:ring-night-peach');
-                document.querySelectorAll('.edit-only').forEach(el => {
-                    el.classList.remove('hidden');
-                    el.classList.add('inline-flex');
-                });
-                showToast('Modo Edición activado: haz clic en cualquier botón "Editar"');
-            } else {
-                banner.classList.add('hidden');
-                toggleBtn.classList.remove('ring-2', 'ring-pastel-coral', 'dark:ring-night-peach');
-                document.querySelectorAll('.edit-only').forEach(el => {
-                    el.classList.add('hidden');
-                    el.classList.remove('inline-flex');
-                });
-            }
-            renderProducts();
-        }
-
-        document.getElementById('toggle-edit-mode-btn').addEventListener('click', () => setEditMode(!state.editMode));
-        document.getElementById('exit-edit-mode-btn').addEventListener('click', () => setEditMode(false));
-
-        /**
-         * Editor de Disfraz (Crear / Editar nombre, precio, foto, categoría, tallas)
-         */
-        const productEditorModal = document.getElementById('product-editor-modal');
-        const productEditorForm = document.getElementById('product-editor-form');
-        let currentEditingImageData = '';
-
-        function updateProductPreview(imgSrc, fallbackSvg) {
-            const preview = document.getElementById('edit-prod-preview');
-            if (imgSrc && imgSrc.trim() !== '') {
-                preview.innerHTML = `<img src="${imgSrc}" alt="Vista previa" class="w-full h-full object-cover">`;
-            } else {
-                preview.innerHTML = `<div class="scale-75">${fallbackSvg || DEFAULT_SVG_ICON}</div>`;
-            }
-        }
-
-        function openProductEditor(productId = null) {
-            const isNew = !productId;
-            const product = isNew ? null : siteData.products.find(p => p.id === productId);
-
-            document.getElementById('product-editor-title').textContent = isNew ? 'Agregar Nuevo Disfraz' : `Editar: ${product.name}`;
-            document.getElementById('edit-prod-id').value = isNew ? '' : product.id;
-            document.getElementById('edit-prod-name').value = isNew ? '' : product.name;
-            document.getElementById('edit-prod-price').value = isNew ? 24990 : product.price;
-            document.getElementById('edit-prod-category').value = isNew ? 'Superhéroes y Fantasía' : product.category;
-            document.getElementById('edit-prod-sizes').value = isNew ? 'Infantil, S, M, L' : product.sizes.join(', ');
-            document.getElementById('edit-prod-desc').value = isNew ? '' : product.description;
-            document.getElementById('edit-prod-file').value = '';
-
-            currentEditingImageData = isNew ? '' : (product.imageUrl || '');
-            document.getElementById('edit-prod-image-url').value = currentEditingImageData.startsWith('data:') ? '' : currentEditingImageData;
-            updateProductPreview(currentEditingImageData, isNew ? DEFAULT_SVG_ICON : product.svg);
-
-            const deleteBtn = document.getElementById('delete-prod-btn');
-            if (isNew) {
-                deleteBtn.classList.add('hidden');
-            } else {
-                deleteBtn.classList.remove('hidden');
-            }
-
-            productEditorModal.classList.remove('hidden');
-            productEditorModal.classList.add('flex');
-        }
-
-        function closeProductEditor() {
-            productEditorModal.classList.add('hidden');
-            productEditorModal.classList.remove('flex');
-        }
-
-        document.getElementById('open-new-product-btn').addEventListener('click', () => openProductEditor(null));
-        document.getElementById('catalog-add-product-btn').addEventListener('click', () => openProductEditor(null));
-        document.getElementById('close-product-editor-btn').addEventListener('click', closeProductEditor);
-        document.getElementById('cancel-product-editor-btn').addEventListener('click', closeProductEditor);
-
-        // Subida de foto local redimensionada para optimizar almacenamiento
-        document.getElementById('edit-prod-file').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxDim = 600;
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
-                    }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    currentEditingImageData = canvas.toDataURL('image/jpeg', 0.82);
-                    document.getElementById('edit-prod-image-url').value = '';
-                    updateProductPreview(currentEditingImageData, DEFAULT_SVG_ICON);
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        document.getElementById('edit-prod-image-url').addEventListener('input', (e) => {
-            currentEditingImageData = e.target.value.trim();
-            updateProductPreview(currentEditingImageData, DEFAULT_SVG_ICON);
-        });
-
-        document.getElementById('clear-prod-image-btn').addEventListener('click', () => {
-            currentEditingImageData = '';
-            document.getElementById('edit-prod-image-url').value = '';
-            document.getElementById('edit-prod-file').value = '';
-            const existing = siteData.products.find(p => p.id === document.getElementById('edit-prod-id').value);
-            updateProductPreview('', existing ? existing.svg : DEFAULT_SVG_ICON);
-        });
-
-        productEditorForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-prod-id').value;
-            const name = document.getElementById('edit-prod-name').value.trim();
-            const price = Math.max(0, parseInt(document.getElementById('edit-prod-price').value, 10) || 0);
-            const category = document.getElementById('edit-prod-category').value;
-            const sizes = document.getElementById('edit-prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
-            const description = document.getElementById('edit-prod-desc').value.trim();
-
-            if (sizes.length === 0) sizes.push('Única');
-
-            if (id) {
-                const prod = siteData.products.find(p => p.id === id);
-                if (prod) {
-                    prod.name = name;
-                    prod.price = price;
-                    prod.category = category;
-                    prod.sizes = sizes;
-                    prod.description = description;
-                    prod.imageUrl = currentEditingImageData;
-                }
-                showToast(`Disfraz "${name}" actualizado`);
-            } else {
-                const newProd = {
-                    id: 'prod-' + Date.now(),
-                    name,
-                    price,
-                    category,
-                    sizes,
-                    cardBg: 'from-pastel-lavender to-white dark:from-night-elevated dark:to-night-surface',
-                    description,
-                    imageUrl: currentEditingImageData,
-                    svg: DEFAULT_SVG_ICON
-                };
-                siteData.products.unshift(newProd);
-                showToast(`Disfraz "${name}" agregado al catálogo`);
-            }
-
-            syncCardSelections();
-            saveSiteData();
-            renderProducts();
-            closeProductEditor();
-        });
-
-        document.getElementById('delete-prod-btn').addEventListener('click', () => {
-            const id = document.getElementById('edit-prod-id').value;
-            if (!id) return;
-            siteData.products = siteData.products.filter(p => p.id !== id);
-            saveSiteData();
-            renderProducts();
-            closeProductEditor();
-            showToast('Disfraz eliminado del catálogo');
-        });
-
-        /**
-         * Editor de Textos (Portada y Sobre Nosotros)
-         */
-        const contentEditorModal = document.getElementById('content-editor-modal');
-        const contentEditorForm = document.getElementById('content-editor-form');
-
-        function openContentEditor(section) {
-            document.getElementById('content-editor-section').value = section;
-            const fieldsContainer = document.getElementById('content-editor-fields');
-
-            if (section === 'hero') {
-                document.getElementById('content-editor-title').textContent = 'Editar Textos de Portada';
-                fieldsContainer.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Etiqueta superior</label>
-                        <input type="text" id="field-hero-badge" value="${siteData.hero.badge}" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Título Principal</label>
-                        <input type="text" id="field-hero-title" value="${siteData.hero.title}" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Descripción de bienvenida</label>
-                        <textarea id="field-hero-subtitle" rows="3" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">${siteData.hero.subtitle}</textarea>
-                    </div>
-                `;
-            } else if (section === 'about') {
-                document.getElementById('content-editor-title').textContent = 'Editar "Sobre Nosotros"';
-                fieldsContainer.innerHTML = `
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Título de la sección</label>
-                        <input type="text" id="field-about-title" value="${siteData.about.title}" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Historia de Colibrí Disfraces</label>
-                        <textarea id="field-about-story" rows="5" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">${siteData.about.story}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Misión del Taller</label>
-                        <textarea id="field-about-mission" rows="2" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">${siteData.about.mission}</textarea>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-pastel-muted dark:text-night-muted mb-1">Dirección y Horario</label>
-                        <input type="text" id="field-about-contact" value="${siteData.about.contact}" required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-night-base border border-pastel-lavenderDark/60 dark:border-night-border text-sm text-pastel-ink dark:text-night-ink">
-                    </div>
-                `;
-            }
-
-            contentEditorModal.classList.remove('hidden');
-            contentEditorModal.classList.add('flex');
-        }
-
-        function closeContentEditor() {
-            contentEditorModal.classList.add('hidden');
-            contentEditorModal.classList.remove('flex');
-        }
-
-        document.getElementById('edit-hero-btn').addEventListener('click', () => openContentEditor('hero'));
-        document.getElementById('edit-about-btn').addEventListener('click', () => openContentEditor('about'));
-        document.getElementById('close-content-editor-btn').addEventListener('click', closeContentEditor);
-        document.getElementById('cancel-content-editor-btn').addEventListener('click', closeContentEditor);
-
-        contentEditorForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const section = document.getElementById('content-editor-section').value;
-
-            if (section === 'hero') {
-                siteData.hero.badge = document.getElementById('field-hero-badge').value.trim();
-                siteData.hero.title = document.getElementById('field-hero-title').value.trim();
-                siteData.hero.subtitle = document.getElementById('field-hero-subtitle').value.trim();
-            } else if (section === 'about') {
-                siteData.about.title = document.getElementById('field-about-title').value.trim();
-                siteData.about.story = document.getElementById('field-about-story').value.trim();
-                siteData.about.mission = document.getElementById('field-about-mission').value.trim();
-                siteData.about.contact = document.getElementById('field-about-contact').value.trim();
-            }
-
-            saveSiteData();
-            renderEditableTexts();
-            closeContentEditor();
-            showToast('Textos actualizados correctamente');
-        });
-
-        /**
-         * Herramientas de Exportación (HTML listo para GitHub, JSON y Restauración)
-         */
-        const cmsToolsModal = document.getElementById('cms-tools-modal');
-
-        document.getElementById('open-cms-tools-btn').addEventListener('click', () => {
-            cmsToolsModal.classList.remove('hidden');
-            cmsToolsModal.classList.add('flex');
-        });
-
-        document.getElementById('close-cms-tools-btn').addEventListener('click', () => {
-            cmsToolsModal.classList.add('hidden');
-            cmsToolsModal.classList.remove('flex');
-        });
-
-        // Genera y descarga un archivo index.html autocontenido con los cambios incrustados
-        document.getElementById('download-updated-html-btn').addEventListener('click', () => {
-            const wasEditing = state.editMode;
-            if (wasEditing) setEditMode(false);
-
-            const currentHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const serializedData = JSON.stringify(siteData, null, 4);
-            const updatedHtml = currentHtml.replace(
-                /\/\*SITE_DATA_START\*\/[\s\S]*?\/\*SITE_DATA_END\*\//,
-                `/*SITE_DATA_START*/${serializedData}/*SITE_DATA_END*/`
-            );
-
-            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            if (wasEditing) setEditMode(true);
-            showToast('Archivo index.html descargado. ¡Listo para subir a GitHub!');
-        });
-
-        // Exportar JSON
-        document.getElementById('export-json-btn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'colibri-disfraces-respaldo.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Respaldo JSON descargado');
-        });
-
-        // Importar JSON
-        document.getElementById('import-json-input').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                try {
-                    const imported = JSON.parse(ev.target.result);
-                    if (imported.products && imported.hero && imported.about) {
-                        siteData = imported;
-                        syncCardSelections();
-                        saveSiteData();
-                        renderEditableTexts();
-                        renderProducts();
-                        cmsToolsModal.classList.add('hidden');
-                        cmsToolsModal.classList.remove('flex');
-                        showToast('Configuración restaurada desde el archivo JSON');
-                    } else {
-                        showToast('El archivo JSON no tiene el formato esperado');
-                    }
-                } catch (err) {
-                    showToast('Error al leer el archivo JSON');
-                }
-            };
-            reader.readAsText(file);
-        });
-
-        // Restaurar valores originales
-        document.getElementById('reset-all-cms-btn').addEventListener('click', () => {
-            localStorage.removeItem(STORAGE_KEY);
-            siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
-            syncCardSelections();
-            renderEditableTexts();
-            renderProducts();
-            cmsToolsModal.classList.add('hidden');
-            cmsToolsModal.classList.remove('flex');
-            showToast('Se han restaurado los textos y disfraces originales');
-        });
-
-        /**
-         * Buscador y Menú Móvil
-         */
-        document.getElementById('search-input').addEventListener('input', (e) => {
-            state.searchQuery = e.target.value;
-            renderProducts();
-        });
-
-        document.getElementById('reset-filters-btn').addEventListener('click', () => {
-            state.selectedCategory = 'Todos';
-            state.searchQuery = '';
-            document.getElementById('search-input').value = '';
-            renderCategories();
-            renderProducts();
-        });
-
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-
-        // Inicialización de la aplicación
-        switchTab('tienda');
-        renderEditableTexts();
-        renderCategories();
-        renderProducts();
-        updateCartUI();
-    </script>
+  </div>
+
+  <!-- Modal de Exportación para GitHub -->
+  <div id="exportModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card editor-modal-card">
+      <div class="modal-header">
+        <h3>💾 Guardar Cambios Permanentes</h3>
+        <button id="closeExportModal" class="icon-btn">✕</button>
+      </div>
+      <p class="muted">Tus cambios ya están guardados en este navegador. Si deseas actualizar tu repositorio de GitHub para que todos vean los nuevos precios, fotos y textos:</p>
+      <ol class="export-steps">
+        <li>Descarga el archivo <strong>app.js</strong> actualizado haciendo clic abajo.</li>
+        <li>Reemplaza el archivo <code>app.js</code> en tu carpeta del proyecto y haz commit en GitHub.</li>
+      </ol>
+      <div class="modal-actions">
+        <button id="downloadAppJsBtn" class="btn btn-primary btn-block">⬇️ Descargar app.js actualizado</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
