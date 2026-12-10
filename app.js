@@ -1,103 +1,93 @@
 const DEFAULT_DATA = {
-  texts: {
-    brandTitle: "Colibrí Disfraces",
-    brandSub: "Atelier & Fantasía",
-    navTienda: "Tienda",
-    navNosotros: "Sobre Nosotros",
-    navGuia: "Guía de Tallas y Cuidados",
-    heroTag: "✨ Colección Artesanal & Temática",
-    heroTitle: "Viste tu imaginación con colores suaves y detalles únicos",
-    heroSubtitle: "Explora disfraces confeccionados con telas cómodas, acabados delicados y tallas pensadas para celebrar cada ocasión especial.",
-    heroCtaPrimary: "Explorar Catálogo",
-    heroCtaSecondary: "Ver Guía de Tallas",
-    heroBadge1: "🌿 Telas respirables",
-    heroBadge2: "🧵 Costura reforzada",
-    heroBadge3: "📦 Compra por unidades",
-    heroArtCaption: "Pedidos por unidad disponibles — Elige tu talla y agrega tus disfraces favoritos al carrito.",
-    catalogTitle: "Catálogo por Categorías",
-    catalogSubtitle: "Selecciona una categoría o busca por nombre, personaje o accesorio.",
-    aboutTag: "🌸 Nuestra Historia",
-    aboutTitle: "Sobre Colibrí Disfraces",
-    aboutLead: "Nacimos como un pequeño taller creativo dedicado a diseñar vestuarios llenos de fantasía, comodidad y movimiento ligero, inspirados en la delicadeza del colibrí.",
-    aboutBody: "<p>Creemos que un buen disfraz no debe picar, pesar ni limitar el juego. Por eso seleccionamos terciopelos suaves, algodones respirables, tules ligeros y accesorios seguros tanto para niños como para adultos.</p><p>Cada prenda pasa por una revisión artesanal en nuestro taller antes de llegar a tus manos, cuidando costuras, broches y caídas para que puedas reutilizar tus piezas en fiestas temáticas, obras escolares, sesiones fotográficas o celebraciones familiares.</p>",
-    aboutPillar1Title: "🎨 Diseño Propio",
-    aboutPillar1: "Paletas armoniosas y patrones pensados para brindar libertad de movimiento durante horas.",
-    aboutPillar2Title: "🌱 Compromiso Textil",
-    aboutPillar2: "Priorizamos telas durables y lavables en casa para alargar la vida útil de cada vestuario.",
-    aboutPillar3Title: "📍 Taller & Contacto",
-    aboutContact: "Atención personalizada de lunes a sábado. Pedidos especiales y por unidad disponibles todo el año.",
-    guideTag: "📏 Ayuda al Comprador",
-    guideTitle: "Guía de Tallas y Cuidados de Prendas",
-    guideSubtitle: "Consulta nuestras medidas referenciales antes de elegir tus unidades.",
-    guideTableTitle: "Tabla de Medidas Referenciales",
-    guideTip1Title: "🧺 Lavado Delicado",
-    guideTip1Desc: "Lavar a mano con agua fría y jabón neutro. Evitar secadora en piezas con tul, lentejuelas o aplicaciones metálicas.",
-    guideTip2Title: "🪄 Planchado a Vapor",
-    guideTip2Desc: "Para quitar arrugas en capas y vestidos de fantasía, utiliza vapor suave a 15 cm de distancia sin apoyar la plancha directamente.",
-    guideTip3Title: "📦 Pedidos por Unidades",
-    guideTip3Desc: "Puedes combinar distintas tallas y modelos en un mismo carrito para cotizaciones grupales o individuales.",
-    footerDesc: "Confección artesanal de disfraces y vestuarios temáticos en tonos suaves, pensados para brindar comodidad y magia en cada celebración.",
-    footerContactTitle: "Contacto y Atención",
-    footerPhone: "📞 WhatsApp / Teléfono: +56 9 1234 5678",
-    footerEmail: "✉️ Correo: contacto@colibridisfraces.cl",
-    footerHours: "🕒 Horario: Lunes a Sábado, 10:00 – 19:00 hrs",
-    footerLocation: "📍 Envíos a todo el país y retiro en taller",
-    footerCopy: "© 2026 Colibrí Disfraces. Todos los derechos reservados."
+  "texts": {
+    "heroTitle": "Viste tu imaginación con colores suaves y detalles únicos",
+    "heroSubtitle": "Explora disfraces confeccionados con telas cómodas, acabados delicados y tallas pensadas para celebrar cada ocasión especial.",
+    "aboutTitle": "Sobre Colibrí Disfraces",
+    "aboutLead": "Nacimos como un pequeño taller creativo dedicado a diseñar vestuarios llenos de fantasía, comodidad y movimiento ligero, inspirados en la delicadeza del colibrí.",
+    "aboutBody": "<p>Creemos que un buen disfraz no debe picar, pesar ni limitar el juego. Por eso seleccionamos terciopelos suaves, algodones respirables, tules ligeros y accesorios seguros tanto para niños como para adultos.</p><p>Cada prenda pasa por una revisión artesanal en nuestro taller antes de llegar a tus manos, cuidando costuras, broches y caídas para que puedas reutilizar tus piezas en fiestas temáticas, obras escolares, sesiones fotográficas o celebraciones familiares.</p>",
+    "aboutPillar1": "Paletas armoniosas y patrones pensados para brindar libertad de movimiento durante horas.",
+    "aboutPillar2": "Priorizamos telas durables y lavables en casa para alargar la vida útil de cada vestuario.",
+    "aboutContact": "Atención personalizada de lunes a sábado. Pedidos especiales y por unidad disponibles todo el año.",
+    "footerDesc": "Tienda de arriendo de disfraces y vestuarios temáticos en tonos suaves, pensados para brindar comodidad y magia en cada celebración.\n        "
   },
-  products: [
+  "products": [
     {
-      id: "prod-1",
-      name: "Hada del Bosque Lavanda",
-      category: "Fantasía y Héroes",
-      price: 24990,
-      sizes: ["Infantil", "Juvenil", "S", "M"],
-      desc: "Vestido en capas de tul pastel con alas translúcidas desmontables y cinta floral.",
-      image: "🧚‍♀️"
+      "id": "prod-1",
+      "name": "Hada del Bosque Lavanda",
+      "category": "Fantasía y Héroes",
+      "price": 24990,
+      "sizes": [
+        "Infantil",
+        "Juvenil",
+        "S",
+        "M"
+      ],
+      "desc": "Vestido en capas de tul pastel con alas translúcidas desmontables y cinta floral.",
+      "image": "🧚‍♀️"
     },
     {
-      id: "prod-2",
-      name: "Zorrito del Sur",
-      category: "Animales y Bosque",
-      price: 21990,
-      sizes: ["Infantil", "Juvenil", "S"],
-      desc: "Enterito de felpa suave color melocotón con capucha bordada y cola esponjosa.",
-      image: "🦊"
+      "id": "prod-2",
+      "name": "Zorrito del Sur",
+      "category": "Animales y Bosque",
+      "price": 21990,
+      "sizes": [
+        "Infantil",
+        "Juvenil",
+        "S"
+      ],
+      "desc": "Enterito de felpa suave color melocotón con capucha bordada y cola esponjosa.",
+      "image": "🦊"
     },
     {
-      id: "prod-3",
-      name: "Capa Real de Terciopelo",
-      category: "Época y Clásicos",
-      price: 18500,
-      sizes: ["Juvenil", "S", "M", "L"],
-      desc: "Capa fluida con cuello satinado y broche metálico envejecido de cierre suave.",
-      image: "👑"
+      "id": "prod-3",
+      "name": "Capa Real de Terciopelo",
+      "category": "Época y Clásicos",
+      "price": 18500,
+      "sizes": [
+        "Juvenil",
+        "S",
+        "M",
+        "L"
+      ],
+      "desc": "Capa fluida con cuello satinado y broche metálico envejecido de cierre suave.",
+      "image": "👑"
     },
     {
-      id: "prod-4",
-      name: "Colibrí Tornasol",
-      category: "Animales y Bosque",
-      price: 26990,
-      sizes: ["Infantil", "Juvenil", "S", "M"],
-      desc: "Túnica ligera en tonos menta y violeta con mangas en forma de alas desplegables.",
-      image: "🐦"
+      "id": "prod-4",
+      "name": "Colibrí Tornasol",
+      "category": "Animales y Bosque",
+      "price": 26990,
+      "sizes": [
+        "Infantil",
+        "Juvenil",
+        "S",
+        "M"
+      ],
+      "desc": "Túnica ligera en tonos menta y violeta con mangas en forma de alas desplegables.",
+      "image": "🐦"
     },
     {
-      id: "prod-5",
-      name: "Pequeño Astronauta Pastel",
-      category: "Infantil",
-      price: 23500,
-      sizes: ["Infantil", "Juvenil"],
-      desc: "Traje acolchado liviano con parches bordados y casco blando de tela.",
-      image: "🚀"
+      "id": "prod-5",
+      "name": "Pequeño Astronauta Pastel",
+      "category": "Infantil",
+      "price": 23500,
+      "sizes": [
+        "Infantil",
+        "Juvenil"
+      ],
+      "desc": "Traje acolchado liviano con parches bordados y casco blando de tela.",
+      "image": "🚀"
     },
     {
-      id: "prod-6",
-      name: "Set Alas de Mariposa & Varita",
-      category: "Accesorios",
-      price: 12990,
-      sizes: ["Única"],
-      desc: "Alas elásticas ultraligeras con destellos suaves y varita de cinta satinada.",
-      image: "🦋"
+      "id": "prod-6",
+      "name": "Set Alas de Mariposa & Varita",
+      "category": "Accesorios",
+      "price": 12990,
+      "sizes": [
+        "Única"
+      ],
+      "desc": "Alas elásticas ultraligeras con destellos suaves y varita de cinta satinada.",
+      "image": "🦋"
     }
   ]
 };
